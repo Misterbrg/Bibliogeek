@@ -1,15 +1,17 @@
-const db = require("../db/index");
-const {bibliogeek} = require("../db/schema");
-const app = express();
+const express = require("express");
+const db = require("../db");
+const { jeu } = require("../db/schema");
 
-app.get("/", async (req, res) => {
-    try{
-        const meilleurGame = await db.select().from(bibliogeek).orderBy(desc(bibliogeek.noteGeneral));
-        res.render("accueil", {
-            titre: "Accueil - Bibliogeek",
-            meilleurGame,
-        });
-    } catch(error) {
-        console.error("Erreur chargement accueil :", error);
+const router = express.Router();
+
+router.get("/", async (req, res) => {
+    try {
+        const games = await db.select().from(jeu).limit(6);
+        res.render("accueil", { games });
+    } catch (error) {
+        console.error(error);
+        res.status(500).render("error", { status: 500, message: "Erreur interne du serveur" });
     }
 });
+
+module.exports = router;

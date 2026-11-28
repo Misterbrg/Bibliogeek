@@ -1,14 +1,60 @@
 // Point d'entrée : créer le serveur Express, configurer Handlebars,
 // les fichiers statiques (public/) et brancher les routes de src/routes/.
+// const express = require("express");
+// const path = require("path");
+// const app = express();
+// const db = require("./db");
+// const PORT = 8080;
+
+
+// app.get("/", (req, res) => {
+//     res.send("Hello, World!");
+// });
+
+// app.listen(PORT, () => {
+//     console.log(`Server is running on port : http://localhost/${PORT}`);
+// });
+
 const express = require("express");
+const path = require("path");
+const hbs = require("hbs");
+
+const accueilRouter = require("./routes/accueil");
+const jeuxRouter = require("./routes/jeux");
+const maisonRouter = require("./routes/maison");
+
 const app = express();
 const PORT = 8080;
 
+// Fichiers statiques (css, images, js)
+app.use(express.static(path.join(__dirname, "public")));
 
-app.get("/", (req, res) => {
-    res.send("Hello, World!");
+// Handlebars
+app.set("view engine", "hbs");
+app.set("views", path.join(__dirname, "views"));
+app.set("view options", { layout: "layouts" }); // ton fichier s'appelle layouts.hbs
+
+// Affiche une date lisible (fonctionne si la date est un objet Date ou du texte)
+hbs.registerHelper("formatDate", (date) =>
+    date instanceof Date ? date.toLocaleDateString("fr-FR") : (date ?? ""),
+);
+
+// Routes
+app.use("/", accueilRouter);
+app.use("/jeux", jeuxRouter);
+app.use("/maisons", maisonRouter);
+
+// 404 : aucune route ne correspond
+app.use((req, res) => {
+    res.status(404).render("error", { status: 404, message: "Page introuvable" });
+});
+
+// 500 : erreur non gérée dans une route
+app.use((error, req, res, next) => {
+    console.error(error);
+    res.status(500).render("error", { status: 500, message: "Erreur interne du serveur" });
 });
 
 app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
+    console.log(`Server is running on port : http://localhost:${PORT}`);
 });
