@@ -1,28 +1,38 @@
 const express = require("express");
-const db = require("../db/index");
-const {maison, suitMaison, jeu} = require("../db/schema");
+const { eq } = require("drizzle-orm");
+const db = require("../db");
+const { maison, jeu } = require("../db/schema");
+
 const router = express.Router();
 
+// Liste des maisons d'édition
 router.get("/", async (req, res) => {
-    try{
-        const Houses = await db.select().from(maison);
-        res.render("views/maison/liste", {Houses});
-    } catch(error){
+    try {
+        const maisons = await db.select().from(maison);
+        res.render("maison/liste", { maisons });
+    } catch (error) {
         console.error(error);
         res.status(500).render("error", { status: 500, message: "Erreur interne du serveur" });
     }
 });
 
+// Détail d'une maison d'édition et de ses jeux
 router.get("/:id", async (req, res) => {
-    try{
-    const id = Number(req.params.id);
-    const publisher = await db.select().from(maison).where(eq(maison.id, id));
+    try {
+        const id = Number(req.params.id);
+        if (!Number.isInteger(id)) {
+            return res.status(404).render("error", { status: 404, message: "Maison d'édition introuvable" });
+        }
 
-    const games = await db.select().from(jeu).where(eq(jeu.maisonId, id));
+        const [editeur] = await db.select().from(maison).where(eq(maison.id, id));
+        if (!editeur) {
+            return res.status(404).render("error", { status: 404, message: "Maison d'édition introuvable" });
+        }
 
-    const followers = await db.select({ followers: count() }).from(suitMaison).where(eq(suitMaison.maisonId, id));
-    res.render("views/maison/detail", { publisher, games, followers });
-    }catch(error){
+        const jeux = await db.select().from(jeu).where(eq(jeu.maisonId, id));
+
+        res.render("maison/detail", { editeur, jeux });
+    } catch (error) {
         console.error(error);
         res.status(500).render("error", { status: 500, message: "Erreur interne du serveur" });
     }

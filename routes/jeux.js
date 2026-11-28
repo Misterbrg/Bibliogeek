@@ -1,7 +1,7 @@
 const express = require("express");
-const { eq } = require("drizzle-orm");
+const { eq, avg } = require("drizzle-orm");
 const db = require("../db");
-const { maison, jeu, tag, jeuTag } = require("../db/schema");
+const { maison, jeu, tag, jeuTag, noteJeu } = require("../db/schema");
 
 const router = express.Router();
 
@@ -14,13 +14,15 @@ router.get("/", async (req, res) => {
                 nom: jeu.nom,
                 date: jeu.date,
                 description: jeu.description,
-                maisonId: jeu.maisonId,
                 maison: maison.nom,
+                note: avg(noteJeu.notation),
             })
             .from(jeu)
-            .leftJoin(maison, eq(jeu.maisonId, maison.id));
+            .leftJoin(maison, eq(jeu.maisonId, maison.id))
+            .leftJoin(noteJeu, eq(noteJeu.jeuId, jeu.id))
+            .groupBy(jeu.id);
 
-        res.render("jeux/index", { games });
+        res.render("jeux/liste", { games });
     } catch (error) {
         console.error(error);
         res.status(500).render("error", { status: 500, message: "Erreur interne du serveur" });

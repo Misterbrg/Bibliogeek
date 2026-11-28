@@ -1,12 +1,15 @@
-<h1>{{title}}</h1>
+<h1>Les jeux</h1>
 
 <div class="grid-container">
-    {{#each jeux}}
+    {{#each games}}
         <div class="card">
-            <h2>{{this.nameGame}}</h2>
-            <p>Éditeur : {{this.nomMaison}}</p>
-            <p>Note : ⭐ {{this.noteGeneral}} / 5</p>
-            <a href="/jeux/{{this.idGame}}">Voir les détails</a>
+            <h2>{{nom}}</h2>
+            <p>Éditeur : {{maison}}</p>
+            <p>Sorti le {{formatDate date}}</p>
+            {{#if note}}<p>Note : ⭐ {{note}} / 5</p>{{else}}<p>Pas encore noté</p>{{/if}}
+            <a href="/jeux/{{id}}">Voir les détails</a>
         </div>
+    {{else}}
+        <p>Aucun jeu.</p>
     {{/each}}
 </div>
