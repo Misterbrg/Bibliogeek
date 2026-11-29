@@ -1,11 +1,12 @@
-const express = require("express");
-const { eq, avg } = require("drizzle-orm");
-const db = require("../db");
-const { maison, jeu, tag, jeuTag, noteJeu } = require("../db/schema");
+// // Route pour la page des jeux
+const express = require("express"); // Créer un serveur Express.js
+const { eq, avg } = require("drizzle-orm"); // Reprend les notions du code SQL
+const db = require("../db"); // Connecte la base de données au site
+const { maison, jeu, tag, jeuTag, noteJeu } = require("../db/schema"); // Importe les tables des bases de données
 
-const router = express.Router();
+const  router  = express.Router();
 
-// Liste des jeux
+// Route pour afficher la liste des jeux
 router.get("/", async (req, res) => {
     try {
         const games = await db
@@ -22,14 +23,14 @@ router.get("/", async (req, res) => {
             .leftJoin(noteJeu, eq(noteJeu.jeuId, jeu.id))
             .groupBy(jeu.id);
 
-        res.render("jeux/liste", { games });
+        res.render("jeux/liste", { games }); // Renvoie à la page liste.hbs
     } catch (error) {
         console.error(error);
         res.status(500).render("error", { status: 500, message: "Erreur interne du serveur" });
     }
 });
 
-// Détail d'un jeu
+// Route pour afficher les détails d'un jeu.
 router.get("/:id", async (req, res) => {
     try {
         const id = Number(req.params.id);
@@ -53,11 +54,11 @@ router.get("/:id", async (req, res) => {
             .innerJoin(tag, eq(jeuTag.tagId, tag.id))
             .where(eq(jeuTag.jeuId, id));
 
-        res.render("jeux/detail", { game, editeur, tags });
+        res.render("jeux/detail", { game, editeur, tags }); // Renvoie à la page detail.hbs
     } catch (error) {
         console.error(error);
         res.status(500).render("error", { status: 500, message: "Erreur interne du serveur" });
     }
 });
 
-module.exports = router;
+module.exports = { router }; // Renvoie un objet

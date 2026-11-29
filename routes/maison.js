@@ -1,9 +1,9 @@
-const express = require("express");
-const { eq } = require("drizzle-orm");
-const db = require("../db");
-const { maison, jeu } = require("../db/schema");
+const express = require("express"); // Créer un serveur Express.js
+const { eq } = require("drizzle-orm"); // Reprend les notions du code SQL
+const db = require("../db"); // Récupère la base de donnée
+const { maison, jeu } = require("../db/schema"); // Importe les tables de la base de donnée
 
-const router = express.Router();
+const  router = express.Router();
 
 // Liste des maisons d'édition
 router.get("/", async (req, res) => {
@@ -38,4 +38,4 @@ router.get("/:id", async (req, res) => {
     }
 });
 
-module.exports = router;
+module.exports = { router };

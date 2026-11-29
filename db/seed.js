@@ -12,11 +12,11 @@ async function main() {
 
     // ---------- Maisons d'édition : [id, nom] ----------
     const maisons = [
-        [1, "Sega"],
-        [2, "Valve"],
-        [3, "CD Projekt RED"],
-        [4, "FromSoftware"],
-        [5, "Supergiant Games"],
+        [1, "Sega", "SEGA_logo.svg.webp"],
+        [2, "Valve", "Valve_logo.svg"],
+        [3, "CD Projekt RED", "images_CD_Project.png"],
+        [4, "FromSoftware", "FromSoftWare_Logo.svg"],
+        [5, "Supergiant Games", "Supergiant_Game_New_Logo.png"],
     ];
     for (const [id, nom] of maisons) {
         await db.run(sql`INSERT INTO maison_d_edition (ID_Maison, Name_Maison) VALUES (${id}, ${nom})`);

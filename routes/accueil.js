@@ -1,10 +1,12 @@
-const express = require("express");
-const { eq, avg, count, desc } = require("drizzle-orm");
-const db = require("../db");
-const { jeu, noteJeu, tag, likeTag } = require("../db/schema");
+// Route pour la page d'accueil
+const express = require("express"); // Créer un serveur Express.js
+const { eq, avg, count, desc } = require("drizzle-orm"); // Importe les bases du code SQL
+const db = require("../db"); // Récupère la base de donnée
+const { jeu, noteJeu, tag, likeTag } = require("../db/schema"); // Récupère le schema de la base de donnée
 
-const router = express.Router();
+const  router  = express.Router(); // Implante un router d'express pour faire fonctionner les routes
 
+// Route pour afficher les jeux dans l'actualité.
 router.get("/", async (req, res) => {
     try {
         // Meilleurs jeux : classés par note moyenne
@@ -34,11 +36,11 @@ router.get("/", async (req, res) => {
             .orderBy(desc(count(likeTag.userId)))
             .limit(5);
 
-        res.render("accueil", { bestGames, popularTags });
+        res.render("accueil", { bestGames, popularTags }); // Renvoie à la page d'accueil.hbs
     } catch (error) {
         console.error(error);
         res.status(500).render("error", { status: 500, message: "Erreur interne du serveur" });
     }
 });
 
-module.exports = router;
+module.exports = { router }; // Renvoie une route

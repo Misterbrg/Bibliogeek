@@ -19,9 +19,9 @@ const express = require("express");
 const path = require("path");
 const hbs = require("hbs");
 
-const accueilRouter = require("./routes/accueil");
-const jeuxRouter = require("./routes/jeux");
-const maisonRouter = require("./routes/maison");
+const {router: accueilRouter} = require("./routes/accueil");
+const {router: jeuxRouter} = require("./routes/jeux");
+const {router: maisonRouter} = require("./routes/maison");
 
 const app = express();
 const PORT = 8080;
