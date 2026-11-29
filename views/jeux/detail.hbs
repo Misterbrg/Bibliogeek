@@ -1,9 +1,21 @@
-<h1>{{game.nom}}</h1>
-<p>Sorti le {{formatDate game.date}}, édité par <a href="/maisons/{{editeur.id}}">{{editeur.nom}}</a></p>
-<p>{{game.description}}</p>
+<a class="retour" href="/jeux">← Retour aux jeux</a>
 
-<p>Tags :
-    {{#each tags}}<span class="tag">{{nom}}</span> {{else}}aucun{{/each}}
-</p>
+<article class="detail">
+  <div class="detail-visuel">
+    <img src="/public/Images/Jeux/{{jeu.image}}" alt="Jaquette de {{jeu.nom}}"
+         onerror="this.onerror=null;this.src='/public/Images/placeholder.svg'">
+  </div>
 
-<a href="/jeux">← Retour à la liste</a>
+  <div class="detail-infos">
+    <h1 class="titre-page">{{jeu.nom}}</h1>
+    <p><span class="badge">{{jeu.editeur}}</span></p>
+
+    {{#if jeu.dateSortie}}
+      <p class="meta">Sortie : {{formatDate jeu.dateSortie}}</p>
+    {{/if}}
+
+    {{#if jeu.description}}
+      <p class="description">{{jeu.description}}</p>
+    {{/if}}
+  </div>
+</article>

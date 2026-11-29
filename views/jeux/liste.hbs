@@ -1,15 +1,18 @@
-<h1>Les jeux</h1>
+<h1 class="titre-page">Nos jeux</h1>
 
-<div class="grid-container">
-    {{#each games}}
-        <div class="card">
-            <h2>{{nom}}</h2>
-            <p>Éditeur : {{maison}}</p>
-            <p>Sorti le {{formatDate date}}</p>
-            {{#if note}}<p>Note : ⭐ {{note}} / 5</p>{{else}}<p>Pas encore noté</p>{{/if}}
-            <a href="/jeux/{{id}}">Voir les détails</a>
-        </div>
-    {{else}}
-        <p>Aucun jeu.</p>
-    {{/each}}
+<div class="grille">
+  {{#each jeux}}
+    <a class="carte" href="/jeux/{{id}}">
+      <div class="carte-visuel">
+        <img src="/public/Images/Jeux/{{image}}" alt="Jaquette de {{nom}}" loading="lazy"
+             onerror="this.onerror=null;this.src='/public/Images/placeholder.svg'">
+      </div>
+      <div class="carte-corps">
+        <h3>{{nom}}</h3>
+        <span class="badge">{{editeur}}</span>
+      </div>
+    </a>
+  {{else}}
+    <p class="vide">Aucun jeu pour le moment.</p>
+  {{/each}}
 </div>

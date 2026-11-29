@@ -1,19 +1,26 @@
-<h1>Bibliogeek</h1>
+<section class="hero">
+  <h1>Bienvenue sur Bibliogeek</h1>
+  <p>Explore notre collection de jeux et découvre les maisons d'édition derrière tes titres préférés.</p>
+  <div class="hero-actions">
+    <a class="btn" href="/jeux">Voir les jeux</a>
+    <a class="btn btn-secondaire" href="/maisons">Voir les éditeurs</a>
+  </div>
+</section>
 
-<h2>Les meilleurs jeux</h2>
-<ul>
-    {{#each bestGames}}
-        <li><a href="/jeux/{{id}}">{{title}}</a> : {{rating}}/5 ({{reviewCount}} avis)</li>
-    {{else}}
-        <li>Aucun jeu noté pour le moment.</li>
+{{#if jeux}}
+  <h2 class="sous-titre">À découvrir</h2>
+  <div class="grille">
+    {{#each jeux}}
+      <a class="carte" href="/jeux/{{id}}">
+        <div class="carte-visuel">
+          <img src="/Images/Jeux/{{image}}" alt="Jaquette de {{nom}}" loading="lazy"
+               onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
+        </div>
+        <div class="carte-corps">
+          <h3>{{nom}}</h3>
+          <span class="badge">{{editeur}}</span>
+        </div>
+      </a>
     {{/each}}
-</ul>
-
-<h2>Tags populaires</h2>
-<ul>
-    {{#each popularTags}}
-        <li>{{name}} ({{likes}} like{{#if likes}}s{{/if}})</li>
-    {{else}}
-        <li>Aucun tag.</li>
-    {{/each}}
-</ul>
+  </div>
+{{/if}}

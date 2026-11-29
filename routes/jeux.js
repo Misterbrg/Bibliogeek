@@ -23,6 +23,7 @@ router.get("/", async (req, res) => {
             .leftJoin(noteJeu, eq(noteJeu.jeuId, jeu.id))
             .groupBy(jeu.id);
 
+        console.log("Jeux trouvée : ", games);
         res.render("jeux/liste", { games }); // Renvoie à la page liste.hbs
     } catch (error) {
         console.error(error);

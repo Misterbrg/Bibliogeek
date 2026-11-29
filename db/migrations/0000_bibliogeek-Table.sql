@@ -7,6 +7,7 @@ CREATE TABLE `maison_d_edition` (
 CREATE TABLE `jeu` (
 	`ID_Game` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
 	`Name_Game` text NOT NULL,
+	`image_Game` text,
 	`Date_Parution_Game` text,
 	`Description_Game` text,
 	`ID_Maison` integer,
@@ -17,6 +18,7 @@ CREATE TABLE `utilisateur` (
 	`ID_Users` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
 	`Nom_Users` text NOT NULL,
 	`Prenom_Users` text NOT NULL,
+	`image_Users` text NOT NULL,
 	`Pseudo_Users` text NOT NULL,
 	`Mail_Users` text NOT NULL,
 	`MDP_Users` text NOT NULL

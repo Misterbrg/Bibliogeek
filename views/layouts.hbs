@@ -1,19 +1,25 @@
 <!DOCTYPE html>
 <html lang="fr">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Bibliogeek</title>
-        <link rel="stylesheet" href="/css/global.css" />
-    </head>
-    <body>
-        <nav>
-            <a href="/">Accueil</a>
-            <a href="/jeux">Jeux</a>
-            <a href="/maisons">Maisons d'édition</a>
-        </nav>
-        <main>
-            {{{ body }}}
-        </main>
-    </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{#if titre}}{{titre}} · {{/if}}Bibliogeek</title>
+  <link rel="stylesheet" href="/css/global.css">
+</head>
+<body>
+  <header class="entete">
+    <a class="logo" href="/">📚 Bibliogeek</a>
+    <nav>
+      <a href="/">Accueil</a>
+      <a href="/jeux">Jeux</a>
+      <a href="/maisons">Éditeurs</a>
+    </nav>
+  </header>
+
+  <main>
+    {{{body}}}
+  </main>
+
+  <footer class="pied">© 2026 Bibliogeek</footer>
+</body>
 </html>

@@ -1,8 +1,13 @@
-<h1>Les maisons d'édition</h1>
-<ul>
-    {{#each maisons}}
-        <li><a href="/maisons/{{id}}">{{nom}}</a></li>
-    {{else}}
-        <li>Aucune maison d'édition.</li>
-    {{/each}}
-</ul>
+<h1 class="titre-page">Maisons d'édition</h1>
+
+<div class="grille grille-logos">
+  {{#each maisons}}
+    <a class="carte carte-logo" href="/maisons/{{id}}">
+      <img src="/public/Images/Maison/{{photo}}" alt="Logo {{nom}}" loading="lazy"
+           onerror="this.onerror=null;this.src='/public/Images/placeholder.svg'">
+      <h3>{{nom}}</h3>
+    </a>
+  {{else}}
+    <p class="vide">Aucune maison d'édition pour le moment.</p>
+  {{/each}}
+</div>

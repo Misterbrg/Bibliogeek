@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "b814a291-9e3b-42c1-b43b-ed5872aa9010",
+  "id": "5b4838b5-040e-4f50-a8f9-d6b989e9f8b1",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "maison_d_edition": {
@@ -50,6 +50,13 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true,
+          "autoincrement": false
+        },
+        "image_Game": {
+          "name": "image_Game",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
           "autoincrement": false
         },
         "Date_Parution_Game": {
@@ -113,6 +120,13 @@
         },
         "Prenom_Users": {
           "name": "Prenom_Users",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "image_Users": {
+          "name": "image_Users",
           "type": "text",
           "primaryKey": false,
           "notNull": true,

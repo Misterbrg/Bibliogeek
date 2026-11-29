@@ -18,8 +18,8 @@ async function main() {
         [4, "FromSoftware", "FromSoftWare_Logo.svg"],
         [5, "Supergiant Games", "Supergiant_Game_New_Logo.png"],
     ];
-    for (const [id, nom] of maisons) {
-        await db.run(sql`INSERT INTO maison_d_edition (ID_Maison, Name_Maison) VALUES (${id}, ${nom})`);
+    for (const [id, nom, photo] of maisons) {
+        await db.run(sql`INSERT INTO maison_d_edition (ID_Maison, Name_Maison, Photo_Profil_Maison) VALUES (${id}, ${nom}, ${photo})`);
     }
 
     // ---------- Tags : [id, nom] ----------
@@ -67,15 +67,15 @@ async function main() {
     // ---------- Utilisateurs : [id, nom, prénom, pseudo, mail, mot de passe] ----------
     // Mots de passe factices : à hasher (bcrypt) quand vous ferez la connexion
     const utilisateurs = [
-        [1, "Martin", "Alice", "alice", "alice@test.fr", "motdepasse1"],
-        [2, "Durand", "Bob", "bob", "bob@test.fr", "motdepasse2"],
-        [3, "Moreau", "Chloé", "chloe", "chloe@test.fr", "motdepasse3"],
-        [4, "Petit", "David", "david", "david@test.fr", "motdepasse4"],
+        [1, "Martin", "Alice", "alice", "alice@test.fr", "motdepasse1", "photo-profil-avatar-homme-illustration-vectorielle_268834-538.avif"],
+        [2, "Durand", "Bob", "bob", "bob@test.fr", "motdepasse2", "photo-profil-avatar-homme-illustration-vectorielle_268834-538.avif"],
+        [3, "Moreau", "Chloé", "chloe", "chloe@test.fr", "motdepasse3", "photo-profil-avatar-homme-illustration-vectorielle_268834-538.avif"],
+        [4, "Petit", "David", "david", "david@test.fr", "motdepasse4", "photo-profil-avatar-homme-illustration-vectorielle_268834-538.avif"],
     ];
-    for (const [id, nom, prenom, pseudo, mail, mdp] of utilisateurs) {
+    for (const [id, nom, prenom, pseudo, mail, mdp, image] of utilisateurs) {
         await db.run(sql`
             INSERT INTO utilisateur (ID_Users, Nom_Users, Prenom_Users, Pseudo_Users, Mail_Users, MDP_Users)
-            VALUES (${id}, ${nom}, ${prenom}, ${pseudo}, ${mail}, ${mdp})
+            VALUES (${id}, ${nom}, ${prenom}, ${pseudo}, ${mail}, ${mdp}, ${image})
         `);
     }
 
