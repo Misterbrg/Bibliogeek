@@ -2,29 +2,48 @@
 
 <article class="detail detail-maison">
   <div class="detail-logo">
-    <img src="/public/Images/Maison/{{maison.photo}}" alt="Logo {{maison.nom}}"
-         onerror="this.onerror=null;this.src='/public/Images/placeholder.svg'">
+    <img src="/Images/Maison/{{maison.photo}}" alt="Logo {{maison.nom}}"
+         onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
   </div>
 
   <div class="detail-infos">
     <h1 class="titre-page">{{maison.nom}}</h1>
-    {{#if maison.description}}
-      <p class="description">{{maison.description}}</p>
-    {{/if}}
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-label">Nom de l'entreprise</span>
+        <span class="stat-valeur">{{maison.nom}}</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Date de création</span>
+        <span class="stat-valeur">{{maison.dateCreation}}</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Nombre d'abonnés</span>
+        <span class="stat-valeur">{{nbAbonnes}}</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Nombre de jeux</span>
+        <span class="stat-valeur">{{nbJeux}}</span>
+      </div>
+    </div>
   </div>
 </article>
 
-{{#if maison.jeux}}
-  <h2 class="sous-titre">Ses jeux</h2>
-  <div class="grille">
-    {{#each maison.jeux}}
-      <a class="carte" href="/jeux/{{id}}">
-        <div class="carte-visuel">
-          <img src="/public/Images/Jeux/{{image}}" alt="Jaquette de {{nom}}" loading="lazy"
-               onerror="this.onerror=null;this.src='/public/Images/placeholder.svg'">
-        </div>
-        <div class="carte-corps"><h3>{{nom}}</h3></div>
-      </a>
-    {{/each}}
-  </div>
-{{/if}}
+<h2 class="sous-titre">Jeux de {{maison.nom}}</h2>
+<div class="grille">
+  {{#each games}}
+    <a class="carte" href="/jeux/{{id}}">
+      <div class="carte-visuel">
+        <img src="/Images/Jeux/{{image}}" alt="Jaquette de {{nom}}" loading="lazy"
+             onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
+      </div>
+      <div class="carte-corps">
+        <h3>{{nom}}</h3>
+        <span class="badge">{{../maison.nom}}</span>
+      </div>
+    </a>
+  {{else}}
+    <p class="vide">Aucun jeu enregistré pour cette maison.</p>
+  {{/each}}
+</div>

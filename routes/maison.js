@@ -5,25 +5,29 @@ const { maison, jeu, suitMaison } = require("../db/schema");
 
 const router = express.Router();
 
-router.get("/", async (req, res, next) => {
+router.get("/", async (req, res) => {
     try {
         const maisons = await db.select().from(maison);
-        res.render("maison/liste", { maisons, titre: "Éditeurs" });
+        res.render("maison/liste", { maisons });
     } catch (error) {
-        next(error);
+        console.error(error);
+        res.status(500).render("error", { status: 500, message: "Erreur interne du serveur" });
     }
 });
 
-router.get("/:id", async (req, res, next) => {
+router.get("/:id", async (req, res) => {
     try {
         const id = Number(req.params.id);
-        const [m] = await db.select().from(maison).where(eq(maison.id, id));
+        if (!Number.isInteger(id)) {
+            return res.status(404).render("error", { status: 404, message: "Maison introuvable" });
+        }
 
+        const [m] = await db.select().from(maison).where(eq(maison.id, id));
         if (!m) {
             return res.status(404).render("error", { status: 404, message: "Maison introuvable" });
         }
 
-        const jeux = await db
+        const games = await db
             .select({ id: jeu.id, nom: jeu.nom, image: jeu.image })
             .from(jeu)
             .where(eq(jeu.maisonId, id));
@@ -35,14 +39,14 @@ router.get("/:id", async (req, res, next) => {
 
         res.render("maison/detail", {
             maison: m,
-            jeux,
-            nbJeux: jeux.length,
+            games,
+            nbJeux: games.length,
             nbAbonnes: total,
-            titre: m.nom,
         });
     } catch (error) {
-        next(error);
+        console.error(error);
+        res.status(500).render("error", { status: 500, message: "Erreur interne du serveur" });
     }
 });
 
-module.exports = { router };
+module.exports = { router };   // même style que jeux.js : adapte à ce que ton index.js importe
