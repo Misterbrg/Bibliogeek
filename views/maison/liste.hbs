@@ -3,7 +3,7 @@
 <div class="grille grille-logos">
   {{#each maisons}}
     <a class="carte carte-logo" href="/maisons/{{id}}">
-      <img src="{{photo}}" alt="Logo {{nom}}" loading="lazy"
+      <img src="/Images/maison/{{photo}}" alt="Logo {{nom}}" loading="lazy"
            onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
       <h3>{{nom}}</h3>
     </a>
