@@ -1,40 +1,47 @@
-const express = require("express"); // Créer un serveur Express.js
-const { eq } = require("drizzle-orm"); // Reprend les notions du code SQL
-const db = require("../db"); // Récupère la base de donnée
-const { maison, jeu } = require("../db/schema"); // Importe les tables de la base de donnée
+const express = require("express");
+const { eq, count } = require("drizzle-orm");
+const db = require("../db");
+const { maison, jeu, suitMaison } = require("../db/schema");
 
-const  router = express.Router();
+const router = express.Router();
 
-// Liste des maisons d'édition
-router.get("/", async (req, res) => {
+router.get("/", async (req, res, next) => {
     try {
         const maisons = await db.select().from(maison);
-        res.render("maison/liste", { maisons });
+        res.render("maison/liste", { maisons, titre: "Éditeurs" });
     } catch (error) {
-        console.error(error);
-        res.status(500).render("error", { status: 500, message: "Erreur interne du serveur" });
+        next(error);
     }
 });
 
-// Détail d'une maison d'édition et de ses jeux
-router.get("/:id", async (req, res) => {
+router.get("/:id", async (req, res, next) => {
     try {
         const id = Number(req.params.id);
-        if (!Number.isInteger(id)) {
-            return res.status(404).render("error", { status: 404, message: "Maison d'édition introuvable" });
+        const [m] = await db.select().from(maison).where(eq(maison.id, id));
+
+        if (!m) {
+            return res.status(404).render("error", { status: 404, message: "Maison introuvable" });
         }
 
-        const [editeur] = await db.select().from(maison).where(eq(maison.id, id));
-        if (!editeur) {
-            return res.status(404).render("error", { status: 404, message: "Maison d'édition introuvable" });
-        }
+        const jeux = await db
+            .select({ id: jeu.id, nom: jeu.nom, image: jeu.image })
+            .from(jeu)
+            .where(eq(jeu.maisonId, id));
 
-        const jeux = await db.select().from(jeu).where(eq(jeu.maisonId, id));
+        const [{ total }] = await db
+            .select({ total: count() })
+            .from(suitMaison)
+            .where(eq(suitMaison.maisonId, id));
 
-        res.render("maison/detail", { editeur, jeux });
+        res.render("maison/detail", {
+            maison: m,
+            jeux,
+            nbJeux: jeux.length,
+            nbAbonnes: total,
+            titre: m.nom,
+        });
     } catch (error) {
-        console.error(error);
-        res.status(500).render("error", { status: 500, message: "Erreur interne du serveur" });
+        next(error);
     }
 });
 

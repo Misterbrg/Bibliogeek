@@ -12,15 +12,16 @@ async function main() {
 
     // ---------- Maisons d'édition : [id, nom] ----------
     const maisons = [
-        [1, "Sega", "SEGA_logo.svg.webp"],
-        [2, "Valve", "Valve_logo.svg"],
-        [3, "CD Projekt RED", "images_CD_Project.png"],
-        [4, "FromSoftware", "FromSoftWare_Logo.svg"],
-        [5, "Supergiant Games", "Supergiant_Game_New_Logo.png"],
-    ];
-    for (const [id, nom, photo] of maisons) {
-        await db.run(sql`INSERT INTO maison_d_edition (ID_Maison, Name_Maison, Photo_Profil_Maison) VALUES (${id}, ${nom}, ${photo})`);
-    }
+    [1, "Sega", "SEGA_logo.svg.webp", "1960"],
+    [2, "Valve", "Valve_logo.svg", "1996"],
+    [3, "CD Projekt RED", "images_CD_Project.png", "2002"],
+    [4, "FromSoftware", "FromSoftware_Logo.svg.webp", "1986"],
+    [5, "Supergiant Games", "Supergiant_Games_New_Logo.png", "2009"],
+];
+for (const [id, nom, photo, dateCreation] of maisons) {
+    await db.run(sql`INSERT INTO maison_d_edition (ID_Maison, Name_Maison, Photo_Profil_Maison, Date_Creation_Maison)
+        VALUES (${id}, ${nom}, ${photo}, ${dateCreation})`);
+}
 
     // ---------- Tags : [id, nom] ----------
     const tags = [
@@ -73,11 +74,11 @@ async function main() {
         [4, "Petit", "David", "david", "david@test.fr", "motdepasse4", "photo-profil-avatar-homme-illustration-vectorielle_268834-538.avif"],
     ];
     for (const [id, nom, prenom, pseudo, mail, mdp, image] of utilisateurs) {
-        await db.run(sql`
-            INSERT INTO utilisateur (ID_Users, Nom_Users, Prenom_Users, Pseudo_Users, Mail_Users, MDP_Users)
-            VALUES (${id}, ${nom}, ${prenom}, ${pseudo}, ${mail}, ${mdp}, ${image})
-        `);
-    }
+    await db.run(sql`
+        INSERT INTO utilisateur (ID_Users, Nom_Users, Prenom_Users, Pseudo_Users, Mail_Users, MDP_Users, image_Users)
+        VALUES (${id}, ${nom}, ${prenom}, ${pseudo}, ${mail}, ${mdp}, ${image})
+    `);
+}
 
     // ---------- Notes : [id utilisateur, id jeu, note sur 5, commentaire] ----------
     const notes = [

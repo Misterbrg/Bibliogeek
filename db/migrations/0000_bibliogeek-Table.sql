@@ -1,7 +1,8 @@
 CREATE TABLE `maison_d_edition` (
 	`ID_Maison` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
 	`Name_Maison` text(100) NOT NULL,
-	`Photo_Profil_Maison` text
+	`Photo_Profil_Maison` text,
+	`Date_Creation_Maison` text NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE `jeu` (

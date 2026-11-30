@@ -13,6 +13,7 @@ router.get("/", async (req, res) => {
             .select({
                 id: jeu.id,
                 nom: jeu.nom,
+                image: jeu.image,
                 date: jeu.date,
                 description: jeu.description,
                 maison: maison.nom,

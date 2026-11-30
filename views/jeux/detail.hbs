@@ -2,20 +2,31 @@
 
 <article class="detail">
   <div class="detail-visuel">
-    <img src="/public/Images/Jeux/{{jeu.image}}" alt="Jaquette de {{jeu.nom}}"
-         onerror="this.onerror=null;this.src='/public/Images/placeholder.svg'">
+    <img src="/Images/Jeux/{{game.image}}" alt="Jaquette de {{game.nom}}"
+         onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
   </div>
 
   <div class="detail-infos">
-    <h1 class="titre-page">{{jeu.nom}}</h1>
-    <p><span class="badge">{{jeu.editeur}}</span></p>
+    <h1 class="titre-page">{{game.nom}}</h1>
 
-    {{#if jeu.dateSortie}}
-      <p class="meta">Sortie : {{formatDate jeu.dateSortie}}</p>
+    {{#if editeur}}
+      <p><a class="badge" href="/maisons/{{editeur.id}}">{{editeur.nom}}</a></p>
     {{/if}}
 
-    {{#if jeu.description}}
-      <p class="description">{{jeu.description}}</p>
+    {{#if game.date}}
+      <p class="meta">Sortie : {{formatDate game.date}}</p>
+    {{/if}}
+
+    {{#if tags.length}}
+      <div class="tags">
+        {{#each tags}}
+          <span class="badge">{{nom}}</span>
+        {{/each}}
+      </div>
+    {{/if}}
+
+    {{#if game.description}}
+      <p class="description">{{game.description}}</p>
     {{/if}}
   </div>
 </article>

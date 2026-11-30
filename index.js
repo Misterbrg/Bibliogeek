@@ -35,9 +35,16 @@ app.set("views", path.join(__dirname, "views"));
 app.set("view options", { layout: "layouts" }); // ton fichier s'appelle layouts.hbs
 
 // Affiche une date lisible (fonctionne si la date est un objet Date ou du texte)
-hbs.registerHelper("formatDate", (date) =>
-    date instanceof Date ? date.toLocaleDateString("fr-FR") : (date ?? ""),
-);
+hbs.registerHelper("formatDate", (date) => {
+    if (!date) return "";
+    const d = date instanceof Date ? date : new Date(date);
+    return isNaN(d) ? date : d.toLocaleDateString("fr-FR");
+});
+
+hbs.registerHelper("formatNote", (n) => {
+    const x = Number(n);
+    return isNaN(x) ? "" : x.toFixed(1).replace(".", ",");
+});
 
 // Routes
 app.use("/", accueilRouter);

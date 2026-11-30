@@ -4,6 +4,7 @@ const maison = sqliteTable("maison_d_edition", {
     id: integer("ID_Maison").primaryKey({ autoIncrement: true }),
     nom: text("Name_Maison", { length: 100 }).notNull(),
     photo: text("Photo_Profil_Maison"),
+    dateCreation: text("Date_Creation_Maison").notNull(),
 });
 
 const jeu = sqliteTable("jeu", {

@@ -1,15 +1,18 @@
 <h1 class="titre-page">Nos jeux</h1>
 
 <div class="grille">
-  {{#each jeux}}
+  {{#each games}}
     <a class="carte" href="/jeux/{{id}}">
       <div class="carte-visuel">
-        <img src="/public/Images/Jeux/{{image}}" alt="Jaquette de {{nom}}" loading="lazy"
-             onerror="this.onerror=null;this.src='/public/Images/placeholder.svg'">
+        <img src="/Images/Jeux/{{image}}" alt="Jaquette de {{nom}}" loading="lazy"
+             onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
       </div>
       <div class="carte-corps">
         <h3>{{nom}}</h3>
-        <span class="badge">{{editeur}}</span>
+        <span class="badge">{{maison}}</span>
+        {{#if note}}
+          <p class="note">★ {{formatNote note}} / 5</p>
+        {{/if}}
       </div>
     </a>
   {{else}}
