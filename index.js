@@ -32,7 +32,7 @@ app.use(express.static(path.join(__dirname, "public")));
 // Handlebars
 app.set("view engine", "hbs");
 app.set("views", path.join(__dirname, "views"));
-app.set("view options", { layout: "layouts" }); // ton fichier s'appelle layouts.hbs
+hbs.registerPartials(path.join(__dirname, "views", "partials")); // On définit le dossier des partials (composants e.g. header, footer, menu...)
 
 // Affiche une date lisible (fonctionne si la date est un objet Date ou du texte)
 hbs.registerHelper("formatDate", (date) => {
