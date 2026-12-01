@@ -1,0 +1,49 @@
+<a class="retour" href="/maisons">← Retour aux éditeurs</a>
+
+<article class="detail detail-maison">
+  <div class="detail-logo">
+    <img src="{{maison.photo}}" alt="Logo {{maison.nom}}"
+     onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
+  </div>
+
+  <div class="detail-infos">
+    <h1 class="titre-page">{{maison.nom}}</h1>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-label">Nom de l'entreprise</span>
+        <span class="stat-valeur">{{maison.nom}}</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Date de création</span>
+        <span class="stat-valeur">{{maison.dateCreation}}</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Nombre d'abonnés</span>
+        <span class="stat-valeur">{{nbAbonnes}}</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Nombre de jeux</span>
+        <span class="stat-valeur">{{nbJeux}}</span>
+      </div>
+    </div>
+  </div>
+</article>
+
+<h2 class="sous-titre">Jeux de {{maison.nom}}</h2>
+<div class="grille">
+  {{#each games}}
+    <a class="carte" href="/jeux/{{id}}">
+      <div class="carte-visuel">
+        <img src="{{image}}" alt="Jaquette de {{nom}}" loading="lazy"
+     onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
+      </div>
+      <div class="carte-corps">
+        <h3>{{nom}}</h3>
+        <span class="badge">{{../maison.nom}}</span>
+      </div>
+    </a>
+  {{else}}
+    <p class="vide">Aucun jeu enregistré pour cette maison.</p>
+  {{/each}}
+</div>

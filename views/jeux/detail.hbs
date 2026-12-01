@@ -1,1 +1,32 @@
-{{!-- F3 : détail d'un jeu (tags, éditeur) --}}
+<a class="retour" href="/jeux">← Retour aux jeux</a>
+
+<article class="detail">
+  <div class="detail-visuel">
+    <img src="{{game.image}}" alt="Jaquette de {{game.nom}}"
+     onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
+  </div>
+
+  <div class="detail-infos">
+    <h1 class="titre-page">{{game.nom}}</h1>
+
+    {{#if editeur}}
+      <p><a class="badge" href="/maisons/{{editeur.id}}">{{editeur.nom}}</a></p>
+    {{/if}}
+
+    {{#if game.date}}
+      <p class="meta">Sortie : {{formatDate game.date}}</p>
+    {{/if}}
+
+    {{#if tags.length}}
+      <div class="tags">
+        {{#each tags}}
+          <span class="badge">{{nom}}</span>
+        {{/each}}
+      </div>
+    {{/if}}
+
+    {{#if game.description}}
+      <p class="description">{{game.description}}</p>
+    {{/if}}
+  </div>
+</article>
