@@ -51,6 +51,12 @@ app.use("/", accueilRouter);
 app.use("/jeux", jeuxRouter);
 app.use("/maisons", maisonRouter);
 
+// const { router: utilisateurRouter } = require("./routes/utilisateur");
+const { router: tagRouter } = require("./routes/tag");
+
+// app.use("/utilisateurs", utilisateurRouter);
+app.use("/tags", tagRouter);
+
 // 404 : aucune route ne correspond
 app.use((req, res) => {
     res.status(404).render("error", { status: 404, message: "Page introuvable" });

@@ -7,20 +7,73 @@
   </div>
 </section>
 
-{{#if jeux}}
-  <h2 class="sous-titre">À découvrir</h2>
+<section class="section">
+  <div class="section-entete">
+    <h2 class="sous-titre">Les jeux d'actualité</h2>
+    <a class="voir-tout" href="/jeux">Tous les jeux →</a>
+  </div>
   <div class="grille">
-    {{#each jeux}}
+    {{#each actus}}
       <a class="carte" href="/jeux/{{id}}">
         <div class="carte-visuel">
-          <img src="/Images/Jeux/{{image}}" alt="Jaquette de {{nom}}" loading="lazy"
+          <img src="{{image}}" alt="Jaquette de {{nom}}" loading="lazy"
                onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
         </div>
         <div class="carte-corps">
           <h3>{{nom}}</h3>
-          <span class="badge">{{editeur}}</span>
+          <span class="badge">{{maison}}</span>
+          <p class="meta">{{formatDate date}}</p>
         </div>
       </a>
+    {{else}}
+      <p class="vide">Aucun jeu pour le moment.</p>
     {{/each}}
   </div>
-{{/if}}
+</section>
+
+<section class="section">
+  <div class="section-entete">
+    <h2 class="sous-titre">Les jeux de nos tags favoris</h2>
+    <a class="voir-tout" href="/tags">Tous les tags →</a>
+  </div>
+  <div class="tags">
+    {{#each tagsFavoris}}
+      <a class="badge" href="/tags/{{id}}">{{nom}}</a>
+    {{/each}}
+  </div>
+  <div class="grille">
+    {{#each jeuxFavoris}}
+      <a class="carte" href="/jeux/{{id}}">
+        <div class="carte-visuel">
+          <img src="{{image}}" alt="Jaquette de {{nom}}" loading="lazy"
+               onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
+        </div>
+        <div class="carte-corps">
+          <h3>{{nom}}</h3>
+          <span class="badge">{{maison}}</span>
+        </div>
+      </a>
+    {{else}}
+      <p class="vide">Aucun tag favori pour le moment.</p>
+    {{/each}}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-entete">
+    <h2 class="sous-titre">Sorties des maisons d'édition</h2>
+    <a class="voir-tout" href="/maisons">Tous les éditeurs →</a>
+  </div>
+  <div class="grille grille-logos">
+    {{#each sorties}}
+      <a class="carte carte-logo" href="/jeux/{{id}}">
+        <img src="{{logo}}" alt="Logo {{maison}}" loading="lazy"
+             onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
+        <h3>{{maison}}</h3>
+        <p class="meta">{{nom}}<br>{{formatDate date}}</p>
+      </a>
+    {{else}}
+      <p class="vide">Aucune sortie pour le moment.</p>
+    {{/each}}
+  </div>
+</section>

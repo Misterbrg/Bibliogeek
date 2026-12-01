@@ -1,0 +1,12 @@
+<h1 class="titre-page">Les tags</h1>
+
+<div class="grille grille-logos">
+  {{#each tags}}
+    <a class="carte carte-logo" href="/tags/{{id}}">
+      <h3>{{nom}}</h3>
+      <p class="meta">{{nbJeux}} jeu(x)</p>
+    </a>
+  {{else}}
+    <p class="vide">Aucun tag.</p>
+  {{/each}}
+</div>

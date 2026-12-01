@@ -12,11 +12,11 @@ async function main() {
 
     // ---------- Maisons d'édition : [id, nom] ----------
     const maisons = [
-    [1, "Sega", "/Images/Maison/SEGA_logo.svg.webp", "1960"],
-    [2, "Valve", "/Images/Maison/Valve_logo.svg", "1996"],
-    [3, "CD Projekt RED", "/Images/Maison/images_CD_Project.png", "2002"],
-    [4, "FromSoftware", "/Images/Maison/FromSoftware_Logo.svg.webp", "1986"],
-    [5, "Supergiant Games", "/Images/Maison/Supergiant_Games_New_Logo.png", "2009"],
+    [1, "Sega", "/Images/maison/SEGA_logo.svg.webp", "1960"],
+    [2, "Valve", "/Images/maison/Valve_logo.svg", "1996"],
+    [3, "CD Projekt RED", "/Images/maison/images_CD_Project.png", "2002"],
+    [4, "FromSoftware", "/Images/maison/FromSoftware_Logo.svg.webp", "1986"],
+    [5, "Supergiant Games", "/Images/maison/Supergiant_Games_New_Logo.png", "2009"],
 ];
 for (const [id, nom, photo, dateCreation] of maisons) {
     await db.run(sql`INSERT INTO maison_d_edition (ID_Maison, Name_Maison, Photo_Profil_Maison, Date_Creation_Maison)
@@ -40,25 +40,25 @@ for (const [id, nom, photo, dateCreation] of maisons) {
         await db.run(sql`INSERT INTO tag (ID_Tag, Name_Tag) VALUES (${id}, ${nom})`);
     }
 
-    // ---------- Jeux : [id, nom, date, description, id maison, [id des tags]] ----------
+    // ---------- Jeux : [id, nom, photo, date, description, id maison, [id des tags]] ----------
     const jeux = [
-        [1, "Sonic Frontiers", "2022-11-08", "Sonic explore des îles ouvertes dans une aventure à grande vitesse.", 1, [1, 2, 3]],
-        [2, "Yakuza 0", "2018-08-01", "Deux destins croisés dans le Japon des années 80.", 1, [4, 1]],
-        [3, "Total War: Warhammer III", "2022-02-17", "Stratégie à grande échelle dans l'univers de Warhammer.", 1, [5]],
-        [4, "Portal 2", "2011-04-19", "Casse-têtes à base de portails et d'humour noir.", 2, [6, 7]],
-        [5, "Half-Life 2", "2004-11-16", "Gordon Freeman face à l'invasion de City 17.", 2, [8, 7]],
-        [6, "Counter-Strike 2", "2023-09-27", "Le FPS compétitif par équipes, dans une nouvelle version.", 2, [8, 4]],
-        [7, "The Witcher 3: Wild Hunt", "2015-05-19", "Geralt cherche sa fille adoptive dans un vaste monde.", 3, [9, 2, 1]],
-        [8, "Cyberpunk 2077", "2020-12-10", "Mercenaire dans la mégalopole de Night City.", 3, [9, 2, 7]],
-        [9, "Elden Ring", "2022-02-25", "Explorer les Terres Intermédiaires et devenir seigneur d'Elden.", 4, [9, 2, 4]],
-        [10, "Dark Souls III", "2016-03-24", "Un monde sombre et des combats exigeants.", 4, [9, 4]],
-        [11, "Hades", "2020-09-17", "S'évader des Enfers, encore et encore.", 5, [10, 4]],
-        [12, "Bastion", "2011-07-20", "Reconstruire un monde brisé, narré en direct.", 5, [4, 9]],
+        [1, "Sonic Frontiers", "/Images/Jeux/Sonic.jpg" ,"2022-11-08", "Sonic explore des îles ouvertes dans une aventure à grande vitesse.", 1, [1, 2, 3]],
+        [2, "Yakuza 0", "/Images/Jeux/Yakuza_0.jpg", "2018-08-01", "Deux destins croisés dans le Japon des années 80.", 1, [4, 1]],
+        [3, "Total War: Warhammer III", "/Images/Jeux/totalWar.jpg", "2022-02-17", "Stratégie à grande échelle dans l'univers de Warhammer.", 1, [5]],
+        [4, "Portal 2", "/Images/Jeux/portal2.jpg", "2011-04-19", "Casse-têtes à base de portails et d'humour noir.", 2, [6, 7]],
+        [5, "Half-Life 2", "/Images/Jeux/half_life2.jpg", "2004-11-16", "Gordon Freeman face à l'invasion de City 17.", 2, [8, 7]],
+        [6, "Counter-Strike 2", "/Images/Jeux/CounterStrike2.jpg", "2023-09-27", "Le FPS compétitif par équipes, dans une nouvelle version.", 2, [8, 4]],
+        [7, "The Witcher 3: Wild Hunt", "/Images/Jeux/TheWitcher3WildHunt.jpg", "2015-05-19", "Geralt cherche sa fille adoptive dans un vaste monde.", 3, [9, 2, 1]],
+        [8, "Cyberpunk 2077", "/Images/Jeux/Cyberpunk2077.jpg", "2020-12-10", "Mercenaire dans la mégalopole de Night City.", 3, [9, 2, 7]],
+        [9, "Elden Ring", "/Images/Jeux/EldenRing.jpg", "2022-02-25", "Explorer les Terres Intermédiaires et devenir seigneur d'Elden.", 4, [9, 2, 4]],
+        [10, "Dark Souls III", "/Images/Jeux/DarkSoulsIII.jpg", "2016-03-24", "Un monde sombre et des combats exigeants.", 4, [9, 4]],
+        [11, "Hades", "/Images/Jeux/Hades.jpg", "2020-09-17", "S'évader des Enfers, encore et encore.", 5, [10, 4]],
+        [12, "Bastion", "/Images/Jeux/Bastion.jpg", "2011-07-20", "Reconstruire un monde brisé, narré en direct.", 5, [4, 9]],
     ];
-    for (const [id, nom, date, description, maisonId, tagIds] of jeux) {
+    for (const [id, nom, photo, date, description, maisonId, tagIds] of jeux) {
         await db.run(sql`
-            INSERT INTO jeu (ID_Game, Name_Game, Date_Parution_Game, Description_Game, ID_Maison)
-            VALUES (${id}, ${nom}, ${date}, ${description}, ${maisonId})
+            INSERT INTO jeu (ID_Game, Name_Game, image_Game, Date_Parution_Game, Description_Game, ID_Maison)
+            VALUES (${id}, ${nom}, ${photo}, ${date}, ${description}, ${maisonId})
         `);
         for (const tagId of tagIds) {
             await db.run(sql`INSERT INTO jeu_tag (ID_Game, ID_Tag) VALUES (${id}, ${tagId})`);

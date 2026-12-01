@@ -4,8 +4,8 @@
   {{#each games}}
     <a class="carte" href="/jeux/{{id}}">
       <div class="carte-visuel">
-        <img src="/Images/Jeux/{{image}}" alt="Jaquette de {{nom}}" loading="lazy"
-             onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
+        <img src="{{image}}" alt="Jaquette de {{nom}}" loading="lazy"
+     onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
       </div>
       <div class="carte-corps">
         <h3>{{nom}}</h3>
