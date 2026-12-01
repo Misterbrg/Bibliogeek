@@ -12,6 +12,7 @@ npm install hbs
 ```
 npm install
 copier .env.example en .env (si besoin)
+npm install --save-dev nodemon
 npm run db:push   # crée les tables dans data/bibliogeek.db
 npm run seed      # ajoute des données de test
 npm run dev       # http://localhost:3000
