@@ -9,11 +9,20 @@
 <body>
   <header class="entete">
     <a class="logo">📚 Bibliogeek</a>
-    <nav>
+    <nav class="Accueil"> <!-- (ou ton tag nav actuel) -->
       <a href="/">Accueil</a>
       <a href="/jeux">Jeux</a>
       <a href="/maisons">Éditeurs</a>
-      <a href="/utilisateurs">Utilisateurs</a>
+      {{#if user}}
+            <!-- Si l'utilisateur est connecté : on affiche son icône/avatar -->
+            <a href="/user/{{user.id}}" class="user-profile-link" title="Mon profil">
+                <img src="/images/{{user.image}}" alt="Avatar" class="nav-avatar">
+                <span>{{user.pseudo}}</span>
+            </a>
+        {{else}}
+            <!-- Si l'utilisateur n'est pas connecté : on affiche les liens de connexion et d'inscription -->
+            <a href="/user/connexion" class="btn-login">Se connecter</a>
+        {{/if}}
     </nav>
   </header>
 

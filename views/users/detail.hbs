@@ -1,0 +1,32 @@
+<div class="profile-container">
+    <!-- En-tête du profil -->
+    <div class="profile-header">
+        <h1>{{user.prenom}} {{user.nom}}</h1> 
+        <h3>{{user.pseudo}}</h3>
+    </div>
+
+    <!-- Section Abonnements -->
+    <div class="profile-section">
+        <h3>Statistiques</h3>
+        {{#if Abonnement_Maison.length}}
+            <!-- Comme count() renvoie un tableau avec un objet contenant le résultat -->
+            <p>Nombre de maisons suivies : <strong>{{Abonnement_Maison.[0].count}}</strong></p>
+        {{else}}
+            <p>Vous ne suivez aucune maison pour l'instant.</p>
+        {{/if}}
+    </div>
+
+    <!-- Section Tags favoris -->
+    <div class="profile-section">
+        <h3>Mes tags favoris</h3>
+        {{#if Like_Tags.length}}
+            <div class="tags-list">
+                {{#each Like_Tags}}
+                    <span class="badge badge-tag">{{this.nom}}</span> 
+                {{/each}}
+            </div>
+        {{else}}
+            <p>Aucun tag favori pour le moment.</p>
+        {{/if}}
+    </div>
+</div>

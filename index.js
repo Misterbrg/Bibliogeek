@@ -22,9 +22,12 @@ const hbs = require("hbs");
 const {router: accueilRouter} = require("./routes/accueil");
 const {router: jeuxRouter} = require("./routes/jeux");
 const {router: maisonRouter} = require("./routes/maison");
+const { router: userRouter } = require("./routes/users");
 
 const app = express();
 const PORT = 8080;
+
+app.use(express.urlencoded({ extended: true }));
 
 // Fichiers statiques (css, images, js)
 app.use(express.static(path.join(__dirname, "public")));
@@ -50,6 +53,7 @@ hbs.registerHelper("formatNote", (n) => {
 app.use("/", accueilRouter);
 app.use("/jeux", jeuxRouter);
 app.use("/maisons", maisonRouter);
+app.use("/user", userRouter);
 
 // const { router: utilisateurRouter } = require("./routes/utilisateur");
 const { router: tagRouter } = require("./routes/tag");

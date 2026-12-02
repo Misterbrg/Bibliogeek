@@ -218,6 +218,20 @@ a.carte { display: block; color: inherit; text-decoration: none; }
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
+.nav-avatar {
+    width: 35px;     /* Ajuste cette valeur selon la taille souhaitée (ex: 30px, 40px...) */
+    height: 35px;    /* Doit être identique à la largeur pour garder un cercle parfait */
+    object-fit: cover; /* Évite que l'image ne soit écrasée si elle n'est pas carrée */
+    border-radius: 50%; /* Rend l'image parfaitement ronde */
+}
+
+.user-profile-link {
+    display: flex;
+    align-items: center; /* Aligne verticalement l'avatar et le pseudo */
+    gap: 8px;            /* Espace entre l'avatar et le pseudo */
+    text-decoration: none;
+}
+
 @media (max-width: 700px) {
   .entete { flex-direction: column; gap: 0.6rem; padding: 0.8rem 1rem; }
   .grille { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
