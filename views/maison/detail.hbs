@@ -41,6 +41,13 @@
       <div class="carte-corps">
         <h3>{{nom}}</h3>
         <span class="badge">{{../maison.nom}}</span>
+        {{#if tags.length}}
+      <div class="tags">
+        {{#each tags}}
+          <span class="badge">{{nom}}</span>
+        {{/each}}
+      </div>
+    {{/if}}
       </div>
     </a>
   {{else}}

@@ -8,14 +8,33 @@ const router = express.Router();
 router.get("/", async (req, res) => {
     try {
         // 1. Jeux d'actualité : les plus récents
-        const actus = await db
+        const actusBrut = await db
             .select({ id: jeu.id, nom: jeu.nom, image: jeu.image, date: jeu.date, maison: maison.nom })
             .from(jeu)
             .leftJoin(maison, eq(jeu.maisonId, maison.id))
             .orderBy(desc(jeu.date))
             .limit(6);
 
-        // 2. Tags favoris : les 3 tags les plus souvent mis en favori
+        // Tags de ces jeux, via la table jeuTag
+        const liens = await db
+            .select({ jeuId: jeuTag.jeuId, nom: tag.nom })
+            .from(jeuTag)
+            .innerJoin(tag, eq(jeuTag.tagId, tag.id))
+            .where(inArray(jeuTag.jeuId, actusBrut.map((j) => j.id)));
+
+        // On range les tags dans chaque jeu
+        const actus = actusBrut.map((j) => ({
+            ...j,
+            tags: liens.filter((l) => l.jeuId === j.id),
+        }));
+
+        // Liste globale des tags (section "Les tags disponibles")
+        const Tag = await db
+            .select({ id: tag.id, nom: tag.nom })
+            .from(tag)
+            .orderBy(tag.nom);
+
+        // 2. Tags favoris
         const tagsFavoris = await db
             .select({ id: tag.id, nom: tag.nom, nbFavoris: count() })
             .from(likeTag)
@@ -56,11 +75,11 @@ router.get("/", async (req, res) => {
             }
         }
 
-        res.render("accueil", { actus, tagsFavoris, jeuxFavoris, sorties: sorties.slice(0, 4) });
+        res.render("accueil", { actus, tagsFavoris, jeuxFavoris, sorties: sorties.slice(0, 4), Tag });
     } catch (error) {
         console.error(error);
         res.status(500).render("error", { status: 500, message: "Erreur interne du serveur" });
     }
 });
 
-module.exports = { router };   // garde la ligne d'export que tu avais déjà
+module.exports = { router };
