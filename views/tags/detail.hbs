@@ -1,19 +1,25 @@
-<a class="retour" href="/tags">← Retour aux tags</a>
-<h1 class="titre-page">{{tag.nom}}</h1>
+<a class="retour" href="/">← Retour à l'accueil</a>
 
+<article class="detail">
+  <div class="detail-infos">
+    <h1 class="titre-page">{{tag.nom}}</h1>
+  </div>
+</article>
+
+<h2 class="sous-titre">Jeux avec le tag {{tag.nom}}</h2>
 <div class="grille">
   {{#each games}}
     <a class="carte" href="/jeux/{{id}}">
       <div class="carte-visuel">
         <img src="{{image}}" alt="Jaquette de {{nom}}" loading="lazy"
-             onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
+     onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
       </div>
       <div class="carte-corps">
         <h3>{{nom}}</h3>
-        <span class="badge">{{maison}}</span>
+        <span class="badge">{{../tag.nom}}</span>
       </div>
     </a>
   {{else}}
-    <p class="vide">Aucun jeu avec ce tag.</p>
+    <p class="vide">Aucun jeu enregistré pour ce tag.</p>
   {{/each}}
 </div>

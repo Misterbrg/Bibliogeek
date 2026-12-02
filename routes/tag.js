@@ -13,7 +13,7 @@ router.get("/", async (req, res) => {
             .leftJoin(jeuTag, eq(jeuTag.tagId, tag.id))
             .groupBy(tag.id)
             .orderBy(tag.nom);
-        res.render("tag/liste", { tags });
+        res.render("tags/liste", { tags });
     } catch (error) {
         console.error(error);
         res.status(500).render("error", { status: 500, message: "Erreur interne du serveur" });
@@ -39,7 +39,7 @@ router.get("/:id", async (req, res) => {
             .leftJoin(maison, eq(jeu.maisonId, maison.id))
             .where(eq(jeuTag.tagId, id));
 
-        res.render("tag/detail", { tag: t, games });
+        res.render("tags/detail", { tag: t, games, nbJeux: games.length });
     } catch (error) {
         console.error(error);
         res.status(500).render("error", { status: 500, message: "Erreur interne du serveur" });

@@ -56,7 +56,13 @@ router.get("/", async (req, res) => {
             }
         }
 
-        res.render("accueil", { actus, tagsFavoris, jeuxFavoris, sorties: sorties.slice(0, 4) });
+        // 4. Liste des tags disponibles
+        const tags = await db
+            .select({ id: tag.id, nom: tag.nom })
+            .from(tag)
+            .orderBy(tag.nom);
+
+        res.render("accueil", { tags, actus, tagsFavoris, jeuxFavoris, sorties: sorties.slice(0, 4) });
     } catch (error) {
         console.error(error);
         res.status(500).render("error", { status: 500, message: "Erreur interne du serveur" });
