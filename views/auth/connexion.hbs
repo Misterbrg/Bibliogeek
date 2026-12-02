@@ -1,0 +1,11 @@
+<h1 class="titre-page">Connexion</h1>
+
+{{#if erreur}}
+  <p class="vide">{{erreur}}</p>
+{{/if}}
+
+<form class="form-auth" method="POST" action="/connexion">
+  <input name="pseudo" placeholder="Pseudo" required>
+  <input name="mdp" type="password" placeholder="Mot de passe" required>
+  <button class="btn" type="submit">Se connecter</button>
+</form>

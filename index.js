@@ -18,16 +18,34 @@
 const express = require("express");
 const path = require("path");
 const hbs = require("hbs");
+const session = require("express-session"); // NOUVEAU
 
 const {router: accueilRouter} = require("./routes/accueil");
 const {router: jeuxRouter} = require("./routes/jeux");
 const {router: maisonRouter} = require("./routes/maison");
+const {router: authRouter} = require("./routes/auth"); // NOUVEAU
 
 const app = express();
 const PORT = 8080;
 
 // Fichiers statiques (css, images, js)
 app.use(express.static(path.join(__dirname, "public")));
+
+// NOUVEAU : permet de lire les données des formulaires (req.body)
+app.use(express.urlencoded({ extended: true }));
+
+// NOUVEAU : sessions (garde l'utilisateur connecté d'une page à l'autre)
+app.use(session({
+    secret: "un-secret-pour-le-projet",
+    resave: false,
+    saveUninitialized: false,
+}));
+
+// NOUVEAU : rend "user" utilisable dans tous les fichiers .hbs
+app.use((req, res, next) => {
+    res.locals.user = req.session.user;
+    next();
+});
 
 // Handlebars
 app.set("view engine", "hbs");
@@ -48,6 +66,7 @@ hbs.registerHelper("formatNote", (n) => {
 
 // Routes
 app.use("/", accueilRouter);
+app.use("/", authRouter); // NOUVEAU
 app.use("/jeux", jeuxRouter);
 app.use("/maisons", maisonRouter);
 

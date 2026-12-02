@@ -1,5 +1,6 @@
 const { sql } = require("drizzle-orm");
 const db = require("./index");
+const bcrypt = require("bcryptjs");
 
 async function main() {
     // On vide les tables (celles qui dépendent des autres d'abord),
@@ -17,11 +18,11 @@ async function main() {
     [3, "CD Projekt RED", "/Images/maison/images_CD_Project.png", "2002"],
     [4, "FromSoftware", "/Images/maison/FromSoftware_Logo.svg.webp", "1986"],
     [5, "Supergiant Games", "/Images/maison/Supergiant_Games_New_Logo.png", "2009"],
-];
-for (const [id, nom, photo, dateCreation] of maisons) {
-    await db.run(sql`INSERT INTO maison_d_edition (ID_Maison, Name_Maison, Photo_Profil_Maison, Date_Creation_Maison)
-        VALUES (${id}, ${nom}, ${photo}, ${dateCreation})`);
-}
+    ];
+    for (const [id, nom, photo, dateCreation] of maisons) {
+        await db.run(sql`INSERT INTO maison_d_edition (ID_Maison, Name_Maison, Photo_Profil_Maison, Date_Creation_Maison)
+            VALUES (${id}, ${nom}, ${photo}, ${dateCreation})`);
+    }
 
     // ---------- Tags : [id, nom] ----------
     const tags = [
@@ -35,6 +36,7 @@ for (const [id, nom, photo, dateCreation] of maisons) {
         [8, "FPS"],
         [9, "RPG"],
         [10, "Roguelike"],
+        [11, "MMORPG"]
     ];
     for (const [id, nom] of tags) {
         await db.run(sql`INSERT INTO tag (ID_Tag, Name_Tag) VALUES (${id}, ${nom})`);
@@ -68,17 +70,18 @@ for (const [id, nom, photo, dateCreation] of maisons) {
     // ---------- Utilisateurs : [id, nom, prénom, pseudo, mail, mot de passe] ----------
     // Mots de passe factices : à hasher (bcrypt) quand vous ferez la connexion
     const utilisateurs = [
-        [1, "Martin", "Alice", "alice", "alice@test.fr", "motdepasse1", "photo-profil-avatar-homme-illustration-vectorielle_268834-538.avif"],
-        [2, "Durand", "Bob", "bob", "bob@test.fr", "motdepasse2", "photo-profil-avatar-homme-illustration-vectorielle_268834-538.avif"],
-        [3, "Moreau", "Chloé", "chloe", "chloe@test.fr", "motdepasse3", "photo-profil-avatar-homme-illustration-vectorielle_268834-538.avif"],
-        [4, "Petit", "David", "david", "david@test.fr", "motdepasse4", "photo-profil-avatar-homme-illustration-vectorielle_268834-538.avif"],
+        [1, "Martin", "Alice", "alice", "alice@test.fr", "motdepasse1", "/Images/pp.png"],
+        [2, "Durand", "Bob", "bob", "bob@test.fr", "motdepasse2", "/Images/pp.png"],
+        [3, "Moreau", "Chloé", "chloe", "chloe@test.fr", "motdepasse3", "/Images/pp.png"],
+        [4, "Petit", "David", "david", "david@test.fr", "motdepasse4", "/Images/pp.png"],
     ];
     for (const [id, nom, prenom, pseudo, mail, mdp, image] of utilisateurs) {
-    await db.run(sql`
-        INSERT INTO utilisateur (ID_Users, Nom_Users, Prenom_Users, Pseudo_Users, Mail_Users, MDP_Users, image_Users)
-        VALUES (${id}, ${nom}, ${prenom}, ${pseudo}, ${mail}, ${mdp}, ${image})
-    `);
-}
+        const mdpHache = await bcrypt.hash(mdp, 10);
+        await db.run(sql`
+            INSERT INTO utilisateur (ID_Users, Nom_Users, Prenom_Users, Pseudo_Users, Mail_Users, MDP_Users, image_Users)
+            VALUES (${id}, ${nom}, ${prenom}, ${pseudo}, ${mail}, ${mdpHache}, ${image})
+    `   );
+    }
 
     // ---------- Notes : [id utilisateur, id jeu, note sur 5, commentaire] ----------
     const notes = [

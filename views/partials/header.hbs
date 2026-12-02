@@ -5,6 +5,16 @@
       <a href="/jeux">Jeux</a>
       <a href="/maisons">Éditeurs</a>
       <a href="/tags">Tags</a>
-      <a href="/utilisateurs">Utilisateurs</a>
+
+      {{#if user}}
+        <a class="nav-profil" href="/profil">
+          <img src="{{user.image}}" alt="Profil" class="nav-avatar"
+            onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
+          <span>{{user.pseudo}}</span>
+        </a>
+      {{else}}
+        <a href="/connexion">Connexion</a>
+        <a href="/inscription">Inscription</a>
+      {{/if}}
     </nav>
   </header>
