@@ -28,7 +28,7 @@ router.get("/", async (req, res) => {
             .select({ id: tag.id, nom: tag.nom })
             .from(jeuTag)
             .innerJoin(tag, eq(jeuTag.tagId, tag.id))
-            .where(and(eq(jeuTag.jeuId, tag.id), eq(jeuTag.jeuId, jeu.id)));
+            .where(eq(jeuTag.jeuId, tag.id));
 
         console.log("Jeux trouvée : ", games);
         res.render("jeux/liste", { games, Tags }); // Renvoie à la page liste.hbs
