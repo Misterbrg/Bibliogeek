@@ -10,6 +10,13 @@
       <div class="carte-corps">
         <h3>{{nom}}</h3>
         <span class="badge">{{maison}}</span>
+        {{#if Tags.length}}
+    <div class="carte-tags">
+      {{#each Tags}}
+        <span class="badge badge-tag">{{nom}}</span>
+      {{/each}}
+    </div>
+  {{/if}}
         {{#if note}}
           <p class="note">★ {{formatNote note}} / 5</p>
         {{/if}}
