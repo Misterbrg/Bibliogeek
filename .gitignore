@@ -33,3 +33,7 @@ desktop.ini
 # Divers
 coverage/
 *.tmp
+
+# Base créée par "npm run setup" (chaque machine a la sienne)
+db/*.db
+db/*.db-journal

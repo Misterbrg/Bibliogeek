@@ -3,7 +3,7 @@
 {{!-- Fiche de la maison (variable "maison" envoyée par routes/maison.js) --}}
 <article class="detail detail-maison">
   <div class="detail-logo">
-    <img src="{{maison.photo}}" alt="Logo {{maison.nom}}"
+    <img src="{{#if maison.photo}}{{maison.photo}}{{else}}/Images/placeholder.svg{{/if}}" alt="Logo {{maison.nom}}"
          onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
   </div>
 
@@ -28,25 +28,26 @@
         <span class="stat-valeur">{{nbJeux}}</span>
       </div>
     </div>
+
+    {{!-- Actions : modifier, supprimer --}}
+    <div class="actions">
+      <a class="btn" href="/maisons/{{maison.id}}/modifier">Modifier</a>
+      <form method="POST" action="/maisons/{{maison.id}}/supprimer"
+            onsubmit="return confirm('Supprimer cette maison ? Ses jeux seront gardés, mais sans maison.');">
+        <button class="btn btn-danger" type="submit">Supprimer</button>
+      </form>
+    </div>
   </div>
 </article>
 
-{{!-- Jeux de cette maison (variable "games") --}}
+{{!-- Jeux de cette maison (relation 1-N : une maison a plusieurs jeux), par ordre alphabétique --}}
 <h2 class="sous-titre">Jeux de {{maison.nom}}</h2>
 <div class="grille">
   {{#each games}}
-    <a class="carte" href="/jeux/{{id}}">
-      <div class="carte-visuel">
-        <img src="{{image}}" alt="Jaquette de {{nom}}"
-             onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
-      </div>
-      <div class="carte-corps">
-        <h3>{{nom}}</h3>
-        {{!-- "../" remonte d'un niveau : dans la boucle, "maison" désigne la maison de la page, pas un jeu --}}
-        <span class="badge">{{../maison.nom}}</span>
-      </div>
-    </a>
+    {{!-- On passe la maison de la page à la carte ("../" remonte d'un niveau) --}}
+    {{> carte_jeu maisonId=../maison.id maison=../maison.nom}}
   {{else}}
     <p class="vide">Aucun jeu enregistré pour cette maison.</p>
   {{/each}}
 </div>
+<p class="meta">Pour rattacher un jeu à cette maison, choisis-la dans le formulaire de modification du jeu.</p>

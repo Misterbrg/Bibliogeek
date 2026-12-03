@@ -1,27 +1,16 @@
-<a class="retour" href="/">← Retour à l'accueil</a>
+<a class="retour" href="/tags">← Retour aux tags</a>
 
 {{!-- Nom du tag (variable "tag") --}}
-<article class="detail">
-  <div class="detail-infos">
-    <h1 class="titre-page">{{tag.nom}}</h1>
-  </div>
+<article class="detail-simple">
+  <h1 class="titre-page">{{tag.nom}}</h1>
+  <p class="meta">Pour ajouter ou retirer ce tag d'un jeu, modifie le jeu.</p>
 </article>
 
-{{!-- Jeux qui possèdent ce tag (variable "games") --}}
+{{!-- Jeux qui possèdent ce tag (variable "games"), par ordre alphabétique --}}
 <h2 class="sous-titre">Jeux avec le tag {{tag.nom}}</h2>
 <div class="grille">
   {{#each games}}
-    <a class="carte" href="/jeux/{{id}}">
-      <div class="carte-visuel">
-        <img src="{{image}}" alt="Jaquette de {{nom}}"
-             onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
-      </div>
-      <div class="carte-corps">
-        <h3>{{nom}}</h3>
-        {{!-- "../" remonte d'un niveau pour retrouver le tag de la page --}}
-        <span class="badge">{{../tag.nom}}</span>
-      </div>
-    </a>
+    {{> carte_jeu}}
   {{else}}
     <p class="vide">Aucun jeu enregistré pour ce tag.</p>
   {{/each}}

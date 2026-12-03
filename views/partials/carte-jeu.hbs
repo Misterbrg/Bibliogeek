@@ -1,0 +1,29 @@
+{{!-- Fichier carte-jeu.hbs : hbs remplace le tiret par un underscore, on l appelle donc avec {{> carte_jeu}} --}}
+{{!-- Carte d'un jeu, réutilisée dans toutes les listes de jeux.
+      Le jeu ET sa maison sont cliquables (exigence N2) :
+      on ne peut pas mettre un lien dans un autre lien, donc il y a deux liens séparés. --}}
+<div class="carte">
+  <a class="carte-lien" href="/jeux/{{id}}">
+    <div class="carte-visuel">
+      <img src="{{#if image}}{{image}}{{else}}/Images/placeholder.svg{{/if}}" alt="Jaquette de {{nom}}"
+           onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
+    </div>
+  </a>
+  <div class="carte-corps">
+    <h3><a href="/jeux/{{id}}">{{nom}}</a></h3>
+
+    {{!-- Maison d'édition, si le jeu en a une --}}
+    {{#if maisonId}}
+      <a class="badge" href="/maisons/{{maisonId}}">{{maison}}</a>
+    {{/if}}
+
+    {{#if date}}
+      <p class="meta">{{formatDate date}}</p>
+    {{/if}}
+
+    {{!-- La note s'affiche seulement si le jeu a au moins un avis --}}
+    {{#if note}}
+      <p class="note">★ {{formatNote note}} / 5</p>
+    {{/if}}
+  </div>
+</div>

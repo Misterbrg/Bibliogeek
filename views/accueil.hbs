@@ -8,6 +8,20 @@
   </div>
 </section>
 
+{{!-- ========== Jeux mis en avant (variable "aLaUne"), par ordre alphabétique ========== --}}
+<section class="section">
+  <div class="section-entete">
+    <h2 class="sous-titre">★ À la une</h2>
+  </div>
+  <div class="grille">
+    {{#each aLaUne}}
+      {{> carte_jeu}}
+    {{else}}
+      <p class="vide">Aucun jeu à la une. Ouvre la page d'un jeu et clique sur « Mettre à la une ».</p>
+    {{/each}}
+  </div>
+</section>
+
 {{!-- ========== Tous les tags (variable "tags" envoyée par routes/accueil.js) ========== --}}
 <section class="tags-section">
   <h2 class="sous-titre">Les tags disponibles</h2>
@@ -33,17 +47,7 @@
   </div>
   <div class="grille">
     {{#each actus}}
-      <a class="carte" href="/jeux/{{id}}">
-        <div class="carte-visuel">
-          <img src="{{image}}" alt="Jaquette de {{nom}}"
-               onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
-        </div>
-        <div class="carte-corps">
-          <h3>{{nom}}</h3>
-          <span class="badge">{{maison}}</span>
-          <p class="meta">{{formatDate date}}</p>
-        </div>
-      </a>
+      {{> carte_jeu}}
     {{else}}
       <p class="vide">Aucun jeu pour le moment.</p>
     {{/each}}
@@ -66,16 +70,7 @@
   {{!-- Les jeux qui possèdent un de ces tags --}}
   <div class="grille">
     {{#each jeuxFavoris}}
-      <a class="carte" href="/jeux/{{id}}">
-        <div class="carte-visuel">
-          <img src="{{image}}" alt="Jaquette de {{nom}}"
-               onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
-        </div>
-        <div class="carte-corps">
-          <h3>{{nom}}</h3>
-          <span class="badge">{{maison}}</span>
-        </div>
-      </a>
+      {{> carte_jeu date=null}}
     {{else}}
       <p class="vide">Aucun tag favori pour le moment.</p>
     {{/each}}
@@ -90,12 +85,15 @@
   </div>
   <div class="grille grille-logos">
     {{#each sorties}}
-      <a class="carte carte-logo" href="/jeux/{{id}}">
-        <img src="{{logo}}" alt="Logo {{maison}}"
-             onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
-        <h3>{{maison}}</h3>
-        <p class="meta">{{nom}}<br>{{formatDate date}}</p>
-      </a>
+      {{!-- La maison et le jeu sont deux liens séparés --}}
+      <div class="carte carte-logo">
+        <a href="/maisons/{{maisonId}}">
+          <img src="{{logo}}" alt="Logo {{maison}}"
+               onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
+          <h3>{{maison}}</h3>
+        </a>
+        <p class="meta"><a href="/jeux/{{id}}">{{nom}}</a><br>{{formatDate date}}</p>
+      </div>
     {{else}}
       <p class="vide">Aucune sortie pour le moment.</p>
     {{/each}}

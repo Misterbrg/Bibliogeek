@@ -2,15 +2,24 @@ const express = require("express");
 const { eq, desc, inArray, count } = require("drizzle-orm");
 const db = require("../db");
 const { maison, jeu, tag, jeuTag, likeTag } = require("../db/schema");
+const { alpha, erreurServeur } = require("./outils");
 
 const router = express.Router();
 
 // Page d'accueil
 router.get("/", async (req, res) => {
     try {
+        // 0. Jeux mis en avant ("À la une"), par ordre alphabétique (F13)
+        const aLaUne = await db
+            .select({ id: jeu.id, nom: jeu.nom, image: jeu.image, maisonId: maison.id, maison: maison.nom })
+            .from(jeu)
+            .leftJoin(maison, eq(jeu.maisonId, maison.id))
+            .where(eq(jeu.misEnAvant, 1))
+            .orderBy(alpha(jeu.nom));
+
         // 1. Jeux d'actualité : les 6 jeux les plus récents
         const actus = await db
-            .select({ id: jeu.id, nom: jeu.nom, image: jeu.image, date: jeu.date, maison: maison.nom })
+            .select({ id: jeu.id, nom: jeu.nom, image: jeu.image, date: jeu.date, maisonId: maison.id, maison: maison.nom })
             .from(jeu)
             .leftJoin(maison, eq(jeu.maisonId, maison.id))
             .orderBy(desc(jeu.date))
@@ -23,22 +32,22 @@ router.get("/", async (req, res) => {
             .innerJoin(tag, eq(likeTag.tagId, tag.id))
             .where(eq(likeTag.favori, 1))
             .groupBy(tag.id)
-            .orderBy(desc(count())) // le tag le plus aimé en premier
-            .limit(3);
+            .orderBy(desc(count()), alpha(tag.nom)); // le tag le plus aimé en premier, puis alphabétique
 
         // 3. Jeux qui possèdent un de ces tags favoris
         let jeuxFavoris = [];
+        const top3 = tagsFavoris.slice(0, 3);
 
         // On ne cherche que s'il y a au moins un tag favori
-        if (tagsFavoris.length > 0) {
+        if (top3.length > 0) {
             // On récupère seulement les identifiants des tags favoris
             const idsTags = [];
-            for (const t of tagsFavoris) {
+            for (const t of top3) {
                 idsTags.push(t.id);
             }
 
             jeuxFavoris = await db
-                .selectDistinct({ id: jeu.id, nom: jeu.nom, image: jeu.image, date: jeu.date, maison: maison.nom })
+                .selectDistinct({ id: jeu.id, nom: jeu.nom, image: jeu.image, date: jeu.date, maisonId: maison.id, maison: maison.nom })
                 .from(jeuTag)
                 .innerJoin(jeu, eq(jeuTag.jeuId, jeu.id))
                 .leftJoin(maison, eq(jeu.maisonId, maison.id))
@@ -76,19 +85,19 @@ router.get("/", async (req, res) => {
         const tags = await db
             .select({ id: tag.id, nom: tag.nom })
             .from(tag)
-            .orderBy(tag.nom);
+            .orderBy(alpha(tag.nom));
 
         // On envoie tout à la vue accueil.hbs (on affiche seulement 4 sorties)
         res.render("accueil", {
             tags,
+            aLaUne,
             actus,
-            tagsFavoris,
+            tagsFavoris: top3,
             jeuxFavoris,
             sorties: sorties.slice(0, 4),
         });
     } catch (error) {
-        console.error(error);
-        res.status(500).render("error", { status: 500, message: "Erreur interne du serveur" });
+        erreurServeur(res, error);
     }
 });
 
