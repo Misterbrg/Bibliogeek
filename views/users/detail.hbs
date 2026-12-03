@@ -1,32 +1,14 @@
-<div class="profile-container">
-    <!-- En-tête du profil -->
-    <div class="profile-header">
-        <h1>{{user.prenom}} {{user.nom}}</h1> 
-        <h3>{{user.pseudo}}</h3>
-    </div>
+<h1 class="titre-page">Mon profil</h1>
 
-    <!-- Section Abonnements -->
-    <div class="profile-section">
-        <h3>Statistiques</h3>
-        {{#if Abonnement_Maison.length}}
-            <!-- Comme count() renvoie un tableau avec un objet contenant le résultat -->
-            <p>Nombre de maisons suivies : <strong>{{Abonnement_Maison.[0].count}}</strong></p>
-        {{else}}
-            <p>Vous ne suivez aucune maison pour l'instant.</p>
-        {{/if}}
-    </div>
-
-    <!-- Section Tags favoris -->
-    <div class="profile-section">
-        <h3>Mes tags favoris</h3>
-        {{#if Like_Tags.length}}
-            <div class="tags-list">
-                {{#each Like_Tags}}
-                    <span class="badge badge-tag">{{this.nom}}</span> 
-                {{/each}}
-            </div>
-        {{else}}
-            <p>Aucun tag favori pour le moment.</p>
-        {{/if}}
-    </div>
+{{!-- "profil" = l'utilisateur connecté, envoyé par la route GET /profil --}}
+<div class="profil-infos">
+  <p><strong>Nom :</strong> {{profil.nom}}</p>
+  <p><strong>Prénom :</strong> {{profil.prenom}}</p>
+  <p><strong>Pseudo :</strong> {{profil.pseudo}}</p>
+  <p><strong>Adresse mail :</strong> {{profil.mail}}</p>
 </div>
+
+{{!-- Envoie vers la route POST /deconnexion, qui détruit la session --}}
+<form method="POST" action="/deconnexion">
+  <button class="btn" type="submit">Se déconnecter</button>
+</form>

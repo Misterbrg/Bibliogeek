@@ -3,33 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{!-- Si la route envoie une variable "titre", elle s'affiche avant "Bibliogeek" --}}
   <title>{{#if titre}}{{titre}} · {{/if}}Bibliogeek</title>
   <link rel="stylesheet" href="/css/global.css">
 </head>
 <body>
+  {{!-- Insère views/partials/header.hbs --}}
   <header class="entete">
-    <a class="logo">📚 Bibliogeek</a>
-    <nav class="Accueil"> <!-- (ou ton tag nav actuel) -->
-      <a href="/">Accueil</a>
-      <a href="/jeux">Jeux</a>
-      <a href="/maisons">Éditeurs</a>
-      {{#if user}}
-            <!-- Si l'utilisateur est connecté : on affiche son icône/avatar -->
-            <a href="/user/{{user.id}}" class="user-profile-link" title="Mon profil">
-                <img src="/images/{{user.image}}" alt="Avatar" class="nav-avatar">
-                <span>{{user.pseudo}}</span>
-            </a>
-        {{else}}
-            <!-- Si l'utilisateur n'est pas connecté : on affiche les liens de connexion et d'inscription -->
-            <a href="/user/connexion" class="btn-login">Se connecter</a>
-        {{/if}}
-    </nav>
-  </header>
+  <a class="logo" href="/">📚 Bibliogeek</a>
+
+  <nav>
+    <a href="/">Accueil</a>
+    <a href="/jeux">Jeux</a>
+    <a href="/maisons">Éditeurs</a>
+    <a href="/tags">Tags</a>
+
+    {{!-- "user" existe seulement si quelqu'un est connecté (voir index.js) --}}
+    {{#if user}}
+      {{!-- Connecté : photo + pseudo, qui mènent à la page profil --}}
+      <a class="nav-profil" href="/profil">
+        <img class="nav-avatar" src="{{user.image}}" alt="Profil"
+             onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
+        <span>{{user.pseudo}}</span>
+      </a>
+    {{else}}
+      {{!-- Pas connecté : liens vers connexion et inscription --}}
+      <a href="/connexion">Connexion</a>
+      <a href="/inscription">Inscription</a>
+    {{/if}}
+  </nav>
+</header>
 
   <main>
+    {{!-- Contenu de la page demandée (trois accolades, sinon les balises s'afficheraient en texte) --}}
     {{{body}}}
   </main>
 
+  {{!-- Insère views/partials/footer.hbs --}}
   <footer class="pied">© 2026 Bibliogeek</footer>
 </body>
 </html>

@@ -1,15 +1,13 @@
-<div class="auth-container">
-    <h2>Connexion</h2>
-    <form action="/user/connexion" method="POST">
-        <div class="form-group">
-            <label for="element">Email :</label>
-            <input type="text" id="element" name="element" required>
-        </div>
-        <div class="form-group">
-            <label for="mdp">Mot de passe :</label>
-            <input type="password" id="mdp" name="mdp" required>
-        </div>
-        <button type="submit" class="btn">Se connecter</button>
-        <a href="/user/inscription" class="btn btn-secondaire">S'inscrire</a>
-    </form>
-</div>
+<h1 class="titre-page">Connexion</h1>
+
+{{!-- Message d'erreur envoyé par la route si pseudo ou mot de passe incorrect --}}
+{{#if erreur}}
+  <p class="vide">{{erreur}}</p>
+{{/if}}
+
+{{!-- Le formulaire envoie les données à la route POST /connexion --}}
+<form class="form-auth" method="POST" action="/connexion">
+  <input name="pseudo" placeholder="Pseudo" required>
+  <input name="mdp" type="password" placeholder="Mot de passe" required>
+  <button class="btn" type="submit">Se connecter</button>
+</form>
