@@ -1,20 +1,3 @@
-// Point d'entrée : créer le serveur Express, configurer Handlebars,
-// les fichiers statiques (public/) et brancher les routes de src/routes/.
-// const express = require("express");
-// const path = require("path");
-// const app = express();
-// const db = require("./db");
-// const PORT = 8080;
-
-
-// app.get("/", (req, res) => {
-//     res.send("Hello, World!");
-// });
-
-// app.listen(PORT, () => {
-//     console.log(`Server is running on port : http://localhost/${PORT}`);
-// });
-
 const express = require("express");
 const path = require("path");
 const hbs = require("hbs");
@@ -29,6 +12,9 @@ const PORT = 8080;
 
 app.use(express.urlencoded({ extended: true }));
 
+//Connexion à un compte obligatoire pour accéder au web
+
+
 // Fichiers statiques (css, images, js)
 app.use(express.static(path.join(__dirname, "public")));
 
@@ -36,6 +22,35 @@ app.use(express.static(path.join(__dirname, "public")));
 app.set("view engine", "hbs");
 app.set("views", path.join(__dirname, "views"));
 app.set("view options", { layout: "layouts" }); // ton fichier s'appelle layouts.hbs
+
+//Connexion à un compte obligatoire pour accéder au web*
+app.use(async (req, res, next) => {
+    res.locals.user = null;
+    try {
+        const cookieHeader = req.headers.cookie;
+        if (cookieHeader) {
+            // Recherche simple du cookie userId=...
+            const match = cookieHeader.match(/userId=([^;]+)/);
+            if (match) {
+                const userId = Number(match[1]);
+                const [user] = await db.select().from(utilisateur).where(eq(utilisateur.id, userId));
+                res.locals.user = user || null;
+            }
+        }
+    } catch (error) {
+        console.error("Erreur cookie :", error);
+    }
+    next();
+});
+app.use("/user", userRouter);
+
+// 🚪 Sécurité : Si l'utilisateur n'est pas connecté, on bloque tout le reste et on l'envoie sur la connexion
+app.use((req, res, next) => {
+    if (!res.locals.user) {
+        return res.redirect("/user/connexion");
+    }
+    next();
+});
 
 // Affiche une date lisible (fonctionne si la date est un objet Date ou du texte)
 hbs.registerHelper("formatDate", (date) => {

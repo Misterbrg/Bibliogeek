@@ -46,10 +46,11 @@ router.post("/inscription", async (req, res) => {
         const { nom, prenom, pseudo, email, mdp } = req.body;
         
         // On récupère le nouvel utilisateur avec son ID généré
-        const newUser = await AjouterUser(nom, prenom, pseudo, email, mdp);
-        
-        // Redirection vers /user/:id (car le routeur est monté sur /user)
-        res.redirect(`/user/${newUser.id}`); 
+        const newUser = await AjouterUser(nom, prenom, pseudo, mail, mdp);
+
+// On pose aussi le cookie pour l'inscription
+res.cookie("userId", newUser.id, { httpOnly: true });
+res.redirect("/");
     } catch (error) {
         console.error(error);
         res.status(500).render("error", { status: 500, message: "Erreur interne du serveur" });
@@ -71,7 +72,10 @@ router.post("/connexion", async (req, res) => {
                     )
                 );
 
-            res.redirect(`/user/${user.id}`); 
+            res.cookie("userId", user.id, { httpOnly: true });
+
+            // Une fois le cookie posé, on redirige vers l'accueil (qui laissera passer le middleware)
+            res.redirect("/");
         } else {
             res.status(401).render("error", { status: 401, message: "Identifiants incorrects" });
         } 
