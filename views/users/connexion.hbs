@@ -1,13 +1,17 @@
 <h1 class="titre-page">Connexion</h1>
 
-{{!-- Message d'erreur envoyé par la route si pseudo ou mot de passe incorrect --}}
+{{!-- Message d'erreur --}}
 {{#if erreur}}
-  <p class="vide">{{erreur}}</p>
+  <p class="vide" style="color: red;">{{erreur}}</p>
 {{/if}}
 
-{{!-- Le formulaire envoie les données à la route POST /connexion --}}
-<form class="form-auth" method="POST" action="/connexion">
-  <input name="pseudo" placeholder="Pseudo" required>
+{{!-- Le formulaire envoie les données à la route POST /user/connexion --}}
+<form class="form-auth" method="POST" action="/user/connexion">
+  <input name="element" placeholder="Pseudo ou Adresse e-mail" required>
   <input name="mdp" type="password" placeholder="Mot de passe" required>
   <button class="btn" type="submit">Se connecter</button>
 </form>
+
+<p class="auth-redirect">
+    Pas encore de compte ? <a href="/user/inscription">Inscris-toi ici</a>
+</p>

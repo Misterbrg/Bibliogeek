@@ -1,6 +1,9 @@
 const express = require("express");
 const path = require("path");
 const hbs = require("hbs");
+const { eq } = require("drizzle-orm");
+const db = require("./db");
+const { utilisateur } = require("./db/schema");
 
 const {router: accueilRouter} = require("./routes/accueil");
 const {router: jeuxRouter} = require("./routes/jeux");

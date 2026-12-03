@@ -10,7 +10,10 @@ async function foundUser(element, mdp){
         .from(utilisateur)
         .where(
             and(
-                eq(utilisateur.mail, element), 
+                or(
+                    eq(utilisateur.pseudo, element),
+                    eq(utilisateur.mail, element)
+                ), 
                 eq(utilisateur.mdp, mdp)
             )
         );
@@ -18,12 +21,12 @@ async function foundUser(element, mdp){
 }
 
 // MODIFICATION : On fait un .returning() pour récupérer l'ID créé par la BDD
-async function AjouterUser(nom, prenom, pseudo, email, mdp){
+async function AjouterUser(nom, prenom, pseudo, mail, mdp) {
     const [newUser] = await db.insert(utilisateur).values({
         nom: nom,
         prenom: prenom,
         pseudo: pseudo,
-        email: email,
+        mail: mail,
         mdp: mdp,
         photo: "photo-profil-avatar-homme-illustration-vectorielle_268834-538.avif",
     }).returning();
@@ -43,14 +46,23 @@ router.get("/inscription", (req, res) => {
 
 router.post("/inscription", async (req, res) => {
     try {
-        const { nom, prenom, pseudo, email, mdp } = req.body;
-        
+        const { nom, prenom, pseudo, mail, mdp } = req.body;
+        const [existant] = await db
+            .select()
+            .from(utilisateur)
+            .where(eq(utilisateur.pseudo, pseudo));
+
+        if (existant) {
+            return res.render("users/inscription", { erreur: "Ce pseudo est déjà pris." });
+        }
+
         // On récupère le nouvel utilisateur avec son ID généré
         const newUser = await AjouterUser(nom, prenom, pseudo, mail, mdp);
 
 // On pose aussi le cookie pour l'inscription
 res.cookie("userId", newUser.id, { httpOnly: true });
-res.redirect("/");
+        res.redirect("/");
+console.log("Nouvel utilisateur créé avec l'ID :", newUser.id);
     } catch (error) {
         console.error(error);
         res.status(500).render("error", { status: 500, message: "Erreur interne du serveur" });
@@ -62,23 +74,22 @@ router.post("/connexion", async (req, res) => {
         const { element, mdp } = req.body;
         const userExists = await foundUser(element, mdp);
         
-        if (userExists) {
-            const [user] = await db.select()
-                .from(utilisateur)
-                .where(
-                    and(
-                        eq(utilisateur.mail, element), // 👈 Bien utiliser .mail ici aussi
-                        eq(utilisateur.mdp, mdp)
-                    )
-                );
-
-            res.cookie("userId", user.id, { httpOnly: true });
-
-            // Une fois le cookie posé, on redirige vers l'accueil (qui laissera passer le middleware)
-            res.redirect("/");
-        } else {
-            res.status(401).render("error", { status: 401, message: "Identifiants incorrects" });
-        } 
+        if (!userExists) {
+            return res.render("users/connexion", { erreur: "Pseudo ou mot de passe incorrect." });
+        }
+        const [user] = await db.select()
+            .from(utilisateur)
+            .where(
+                and(
+                    or(
+                        eq(utilisateur.pseudo, element),
+                        eq(utilisateur.mail, element)
+                    ),
+                    eq(utilisateur.mdp, mdp)
+                )
+            );
+        res.cookie("userId", user.id, { httpOnly: true });
+        res.redirect("/");
     } catch (error) {
         console.error(error);
         res.status(500).render("error", { status: 500, message: "Erreur interne du serveur" });
