@@ -15,7 +15,7 @@
   </div>
   <div class="grille">
     {{#each aLaUne}}
-      {{> carte_jeu}}
+      {{> carteJeu}}
     {{else}}
       <p class="vide">Aucun jeu à la une. Ouvre la page d'un jeu et clique sur « Mettre à la une ».</p>
     {{/each}}
@@ -47,7 +47,7 @@
   </div>
   <div class="grille">
     {{#each actus}}
-      {{> carte_jeu}}
+      {{> carteJeu}}
     {{else}}
       <p class="vide">Aucun jeu pour le moment.</p>
     {{/each}}
@@ -70,7 +70,7 @@
   {{!-- Les jeux qui possèdent un de ces tags --}}
   <div class="grille">
     {{#each jeuxFavoris}}
-      {{> carte_jeu date=null}}
+      {{> carteJeu}}
     {{else}}
       <p class="vide">Aucun tag favori pour le moment.</p>
     {{/each}}

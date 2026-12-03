@@ -1,0 +1,55 @@
+<a class="retour" href="/jeux/{{game.id}}">← Annuler</a>
+
+<h1 class="titre-page">Modifier {{game.nom}}</h1>
+
+{{!-- Le formulaire envoie les données à la route POST /jeux/:id --}}
+<form class="formulaire" method="POST" action="/jeux/{{game.id}}">
+  <label>
+    Nom du jeu *
+    <input name="nom" value="{{game.nom}}" required>
+  </label>
+
+  <label>
+    Image (chemin)
+    <input name="image" value="{{game.image}}">
+  </label>
+
+  <label>
+    Date de parution
+    <input name="date" type="date" value="{{game.date}}">
+  </label>
+
+  <label>
+    Description
+    <textarea name="description" rows="4">{{game.description}}</textarea>
+  </label>
+
+  {{!-- Relation 1-N : la maison actuelle du jeu est sélectionnée --}}
+  <label>
+    Maison d'édition
+    <select name="maisonId">
+      <option value="">— Aucune —</option>
+      {{#each maisons}}
+        <option value="{{id}}" {{#if selection}}selected{{/if}}>{{nom}}</option>
+      {{/each}}
+    </select>
+  </label>
+
+  {{!-- Relation N-N : cocher ajoute le tag au jeu, décocher le retire --}}
+  <fieldset>
+    <legend>Tags</legend>
+    <div class="cases">
+      {{#each tags}}
+        <label class="case">
+          <input type="checkbox" name="tags" value="{{id}}" {{#if coche}}checked{{/if}}> {{nom}}
+        </label>
+      {{/each}}
+    </div>
+  </fieldset>
+
+  <label class="case">
+    <input type="checkbox" name="misEnAvant" {{#if game.misEnAvant}}checked{{/if}}> Mettre ce jeu « À la une » sur la page d'accueil
+  </label>
+
+  <button class="btn" type="submit">Enregistrer</button>
+</form>

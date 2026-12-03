@@ -22,7 +22,7 @@ Projet réalisé par Noa MOURA DE MORAIS, Matthieu Beauregard et Maëva Pierad (
 - **Node.js 22** (ou plus récent) et **npm 10** (installé avec Node.js)
 - **Git**
 
-Aucune autre installation n'est nécessaire : la base SQLite est un simple fichier créé par la commande `npm run setup`.
+Aucune autre installation n'est nécessaire : la base SQLite est un simple fichier créé par la commande `npx drizzle-kit migrate`.
 
 ## Lancement
 
@@ -32,17 +32,19 @@ Depuis un clone vierge du dépôt :
 git clone https://github.com/Misterbrg/Bibliogeek.git
 cd Bibliogeek
 npm install
-npm run setup
+npx drizzle-kit migrate
+npm run seed
 npm start
 ```
 
 - `npm install` : installe les dépendances.
-- `npm run setup` : crée la base de données à partir des migrations (`db/migrate.js`), puis la remplit avec le seed (`db/seed.js`). Cette commande repart toujours d'une base neuve : la relancer ne crée pas de doublons.
+- `npx drizzle-kit migrate` : crée la base de données `db/database.db` en appliquant les migrations du dossier `db/migrations`.
+- `npm run seed` : remplit la base avec les données de départ (`db/seed.js`). Les tables sont vidées avant d'être remplies : relancer le seed ne crée pas de doublons.
 - `npm start` : démarre le serveur.
 
 URL de l'application une fois lancée : http://localhost:8080
 
-Le fichier `.env` est facultatif : sans lui, la base utilisée est `db/database.db` (voir `.env.example`). Si le serveur tourne déjà, arrêtez-le (Ctrl+C) avant de relancer `npm run setup`.
+Le fichier `.env` est facultatif : sans lui, la base utilisée est `db/database.db` (voir `.env.example`).
 
 ## Comptes de test
 
@@ -74,7 +76,7 @@ La connexion se fait sur http://localhost:8080/connexion. Elle n'est pas nécess
 | D1 | `db/schema.js` : `jeu`, `maison_d_edition`, `tag`, `avis` (et `utilisateur`) |
 | D2 | `db/schema.js` : `jeu.maisonId`, `avis.jeuId`, `avis.userId` |
 | D3 | `db/schema.js` : table `jeu_tag` |
-| D4 | `db/seed.js`, exécuté par `npm run setup` avant le démarrage. Les tables sont vidées avant d'être remplies, donc pas de doublons |
+| D4 | `db/seed.js`, exécuté par `npm run seed` avant `npm start` (voir Lancement). Les tables sont vidées avant d'être remplies, donc pas de doublons |
 
 ### Fonctionnalités
 
@@ -100,15 +102,32 @@ La connexion se fait sur http://localhost:8080/connexion. Elle n'est pas nécess
 | # | Où le vérifier |
 |---|---|
 | N1 | Barre de navigation `views/partials/header.hbs`, incluse dans `views/layout.hbs` |
-| N2 | Jeux, maisons, tags, avis et membres mènent tous à leur page de détail (cartes : `views/partials/carte-jeu.hbs`) |
+| N2 | Jeux, maisons, tags, avis et membres mènent tous à leur page de détail (cartes : `views/partials/carteJeu.hbs`) |
 | N3 | Voir les ordres de tri ci-dessous |
-| N4 | Chaque route est protégée par un `try/catch`. Les formulaires incomplets sont réaffichés avec un message, et les identifiants inconnus donnent une page 404 |
+| N4 | Les identifiants inconnus donnent une page 404 et les champs obligatoires sont `required` dans les formulaires. Toute erreur dans une route est interceptée par le middleware d'erreur 500 de `index.js` |
 
 **Ordres de tri (N3)** :
 
-- Ordre alphabétique (sans tenir compte des majuscules) : liste des jeux, des maisons, des tags et des membres ; jeux d'une maison ; jeux d'un tag ; tags d'un jeu ; section « À la une » ; listes déroulantes et cases à cocher des formulaires.
+- Ordre alphabétique : liste des jeux, des maisons, des tags et des membres ; jeux d'une maison ; jeux d'un tag ; tags d'un jeu ; section « À la une » ; listes déroulantes et cases à cocher des formulaires.
 - Avis d'un jeu : par ordre alphabétique du pseudo de l'auteur. Avis d'un membre : par ordre alphabétique du jeu.
 - Page d'accueil : « Les jeux d'actualité », « Les jeux de nos tags favoris » et « Sorties des maisons d'édition » sont triés **du plus récent au plus ancien** (date de parution). Les tags favoris sont triés du plus aimé au moins aimé.
+
+## Routes
+
+Les routes suivent les conventions du cours (les formulaires HTML n'envoient que des requêtes POST). Même principe pour `/maisons`.
+
+| Méthode | URL | Rôle |
+|---|---|---|
+| GET | `/jeux` | Liste des jeux |
+| GET | `/jeux/nouveau` | Formulaire de création |
+| POST | `/jeux` | Création d'un jeu |
+| GET | `/jeux/:id` | Détail d'un jeu |
+| GET | `/jeux/:id/modifier` | Formulaire de modification |
+| POST | `/jeux/:id` | Modification d'un jeu |
+| POST | `/jeux/:id/supprimer` | Suppression d'un jeu |
+| POST | `/jeux/:id/mise-en-avant` | Mettre à la une / retirer de la une |
+| GET | `/tags`, `/tags/:id` | Liste des tags, jeux d'un tag |
+| GET | `/utilisateurs`, `/utilisateurs/:id` | Liste des membres, avis d'un membre |
 
 ## Arborescence
 
@@ -119,12 +138,11 @@ Bibliogeek/
 ├── db/
 │   ├── index.js          # connexion à la base
 │   ├── schema.js         # tables
-│   ├── migrate.js        # crée la base à partir des migrations
 │   ├── migrations/       # migrations SQL générées par drizzle-kit
 │   └── seed.js           # données de départ
-├── routes/               # accueil, jeux, maison, tag, utilisateur, auth, outils
+├── routes/               # accueil, jeux, maison, tag, utilisateur, auth
 ├── views/                # templates Handlebars (layout, partials, jeux, maison, tags, utilisateurs, auth)
 └── public/               # CSS et images
 ```
 
-Si vous modifiez `db/schema.js`, générez une nouvelle migration avec `npm run db:generate`, puis relancez `npm run setup`.
+Si vous modifiez `db/schema.js`, générez une nouvelle migration avec `npx drizzle-kit generate`, puis appliquez-la avec `npx drizzle-kit migrate`.

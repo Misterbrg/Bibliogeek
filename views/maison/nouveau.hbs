@@ -1,0 +1,23 @@
+<a class="retour" href="/maisons">← Annuler</a>
+
+<h1 class="titre-page">Ajouter une maison d'édition</h1>
+
+{{!-- Le formulaire envoie les données à la route POST /maisons --}}
+<form class="formulaire" method="POST" action="/maisons">
+  <label>
+    Nom de la maison *
+    <input name="nom" required>
+  </label>
+
+  <label>
+    Logo (chemin)
+    <input name="photo" placeholder="/Images/Maison/mon-logo.png">
+  </label>
+
+  <label>
+    Année de création *
+    <input name="dateCreation" placeholder="1996" required>
+  </label>
+
+  <button class="btn" type="submit">Ajouter la maison</button>
+</form>

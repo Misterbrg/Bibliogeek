@@ -18,7 +18,8 @@ const jeu = sqliteTable("jeu", {
     date: text("Date_Parution_Game"),
     description: text("Description_Game"),
     maisonId: integer("ID_Maison").references(() => maison.id),
-    misEnAvant: integer("Mis_En_Avant").notNull().default(0), // 1 = affiché "À la une" sur l'accueil
+    // mode "boolean" : Drizzle convertit pour nous 0/1 en false/true
+    misEnAvant: integer("Mis_En_Avant", { mode: "boolean" }).notNull().default(false), // true = affiché "À la une" sur l'accueil
 });
 
 const utilisateur = sqliteTable("utilisateur", {

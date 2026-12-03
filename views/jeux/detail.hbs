@@ -3,7 +3,7 @@
 <article class="detail">
   {{!-- Jaquette du jeu --}}
   <div class="detail-visuel">
-    <img src="{{#if game.image}}{{game.image}}{{else}}/Images/placeholder.svg{{/if}}" alt="Jaquette de {{game.nom}}"
+    <img src="{{game.image}}" alt="Jaquette de {{game.nom}}"
          onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
   </div>
 
@@ -22,10 +22,6 @@
     {{!-- Date de sortie, si elle est renseignée --}}
     {{#if game.date}}
       <p class="meta">Sortie : {{formatDate game.date}}</p>
-    {{/if}}
-
-    {{#if moyenne}}
-      <p class="note">★ {{formatNote moyenne}} / 5 ({{avis.length}} avis)</p>
     {{/if}}
 
     {{!-- Tags du jeu : chaque tag mène à sa page (relation N-N) --}}

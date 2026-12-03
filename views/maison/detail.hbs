@@ -3,7 +3,7 @@
 {{!-- Fiche de la maison (variable "maison" envoyée par routes/maison.js) --}}
 <article class="detail detail-maison">
   <div class="detail-logo">
-    <img src="{{#if maison.photo}}{{maison.photo}}{{else}}/Images/placeholder.svg{{/if}}" alt="Logo {{maison.nom}}"
+    <img src="{{maison.photo}}" alt="Logo {{maison.nom}}"
          onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
   </div>
 
@@ -45,7 +45,7 @@
 <div class="grille">
   {{#each games}}
     {{!-- On passe la maison de la page à la carte ("../" remonte d'un niveau) --}}
-    {{> carte_jeu maisonId=../maison.id maison=../maison.nom}}
+    {{> carteJeu maisonId=../maison.id maison=../maison.nom}}
   {{else}}
     <p class="vide">Aucun jeu enregistré pour cette maison.</p>
   {{/each}}

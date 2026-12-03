@@ -65,7 +65,9 @@ app.use((req, res) => {
     res.status(404).render("error", { status: 404, message: "Page introuvable" });
 });
 
-// 500 : erreur non gérée dans une route
+// 500 : erreur dans une route.
+// Avec Express 5, une erreur dans une route async arrive automatiquement ici :
+// pas besoin de try/catch dans chaque route.
 app.use((error, req, res, next) => {
     console.error(error);
     res.status(500).render("error", { status: 500, message: "Erreur interne du serveur" });

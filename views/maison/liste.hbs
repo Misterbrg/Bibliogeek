@@ -9,7 +9,7 @@
 <div class="grille grille-logos">
   {{#each maisons}}
     <a class="carte carte-logo" href="/maisons/{{id}}">
-      <img src="{{#if photo}}{{photo}}{{else}}/Images/placeholder.svg{{/if}}" alt="Logo {{nom}}"
+      <img src="{{photo}}" alt="Logo {{nom}}"
            onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
       <h3>{{nom}}</h3>
     </a>

@@ -1,0 +1,55 @@
+<a class="retour" href="/jeux">← Annuler</a>
+
+<h1 class="titre-page">Ajouter un jeu</h1>
+
+{{!-- Le formulaire envoie les données à la route POST /jeux --}}
+<form class="formulaire" method="POST" action="/jeux">
+  <label>
+    Nom du jeu *
+    <input name="nom" required>
+  </label>
+
+  <label>
+    Image (chemin)
+    <input name="image" placeholder="/Images/Jeux/mon-jeu.jpg">
+  </label>
+
+  <label>
+    Date de parution
+    <input name="date" type="date">
+  </label>
+
+  <label>
+    Description
+    <textarea name="description" rows="4"></textarea>
+  </label>
+
+  {{!-- Relation 1-N : le jeu appartient à une maison d'édition --}}
+  <label>
+    Maison d'édition
+    <select name="maisonId">
+      <option value="">— Aucune —</option>
+      {{#each maisons}}
+        <option value="{{id}}">{{nom}}</option>
+      {{/each}}
+    </select>
+  </label>
+
+  {{!-- Relation N-N : un jeu peut avoir plusieurs tags --}}
+  <fieldset>
+    <legend>Tags</legend>
+    <div class="cases">
+      {{#each tags}}
+        <label class="case">
+          <input type="checkbox" name="tags" value="{{id}}"> {{nom}}
+        </label>
+      {{/each}}
+    </div>
+  </fieldset>
+
+  <label class="case">
+    <input type="checkbox" name="misEnAvant"> Mettre ce jeu « À la une » sur la page d'accueil
+  </label>
+
+  <button class="btn" type="submit">Ajouter le jeu</button>
+</form>

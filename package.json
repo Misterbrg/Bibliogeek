@@ -1,10 +1,8 @@
 {
   "scripts": {
-    "setup": "node db/migrate.js && node db/seed.js",
     "start": "node index.js",
     "dev": "nodemon index.js",
-    "seed": "node db/seed.js",
-    "db:generate": "drizzle-kit generate"
+    "seed": "node db/seed.js"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
