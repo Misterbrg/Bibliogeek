@@ -1,3 +1,4 @@
+{{!-- ========== Bandeau d'accueil ========== --}}
 <section class="hero">
   <h1>Bienvenue sur Bibliogeek</h1>
   <p>Explore notre collection de jeux et découvre les maisons d'édition derrière tes titres préférés.</p>
@@ -7,6 +8,7 @@
   </div>
 </section>
 
+{{!-- ========== Tous les tags (variable "tags" envoyée par routes/accueil.js) ========== --}}
 <section class="tags-section">
   <h2 class="sous-titre">Les tags disponibles</h2>
   <div class="grille">
@@ -16,12 +18,14 @@
           <h3>{{nom}}</h3>
         </div>
       </a>
-  {{else}}
-    <p class="vide">Aucun tag disponible pour le moment.</p>
-  {{/each}}
-</div>
+    {{else}}
+      {{!-- Affiché seulement si la liste est vide --}}
+      <p class="vide">Aucun tag disponible pour le moment.</p>
+    {{/each}}
+  </div>
 </section>
 
+{{!-- ========== Les 6 jeux les plus récents (variable "actus") ========== --}}
 <section class="section">
   <div class="section-entete">
     <h2 class="sous-titre">Les jeux d'actualité</h2>
@@ -31,7 +35,7 @@
     {{#each actus}}
       <a class="carte" href="/jeux/{{id}}">
         <div class="carte-visuel">
-          <img src="{{image}}" alt="Jaquette de {{nom}}" loading="lazy"
+          <img src="{{image}}" alt="Jaquette de {{nom}}"
                onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
         </div>
         <div class="carte-corps">
@@ -46,20 +50,25 @@
   </div>
 </section>
 
+{{!-- ========== Jeux des 3 tags les plus mis en favori (variables "tagsFavoris" et "jeuxFavoris") ========== --}}
 <section class="section">
   <div class="section-entete">
     <h2 class="sous-titre">Les jeux de nos tags favoris</h2>
   </div>
+
+  {{!-- Les 3 tags favoris, sous forme de badges --}}
   <div class="tags">
     {{#each tagsFavoris}}
       <a class="badge" href="/tags/{{id}}">{{nom}}</a>
     {{/each}}
   </div>
+
+  {{!-- Les jeux qui possèdent un de ces tags --}}
   <div class="grille">
     {{#each jeuxFavoris}}
       <a class="carte" href="/jeux/{{id}}">
         <div class="carte-visuel">
-          <img src="{{image}}" alt="Jaquette de {{nom}}" loading="lazy"
+          <img src="{{image}}" alt="Jaquette de {{nom}}"
                onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
         </div>
         <div class="carte-corps">
@@ -73,6 +82,7 @@
   </div>
 </section>
 
+{{!-- ========== Dernière sortie de chaque maison d'édition (variable "sorties") ========== --}}
 <section class="section">
   <div class="section-entete">
     <h2 class="sous-titre">Sorties des maisons d'édition</h2>
@@ -81,7 +91,7 @@
   <div class="grille grille-logos">
     {{#each sorties}}
       <a class="carte carte-logo" href="/jeux/{{id}}">
-        <img src="{{logo}}" alt="Logo {{maison}}" loading="lazy"
+        <img src="{{logo}}" alt="Logo {{maison}}"
              onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
         <h3>{{maison}}</h3>
         <p class="meta">{{nom}}<br>{{formatDate date}}</p>

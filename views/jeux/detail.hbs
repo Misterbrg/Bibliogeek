@@ -1,22 +1,26 @@
 <a class="retour" href="/jeux">← Retour aux jeux</a>
 
 <article class="detail">
+  {{!-- Jaquette du jeu --}}
   <div class="detail-visuel">
     <img src="{{game.image}}" alt="Jaquette de {{game.nom}}"
-     onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
+         onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
   </div>
 
   <div class="detail-infos">
     <h1 class="titre-page">{{game.nom}}</h1>
 
+    {{!-- Maison d'édition (lien vers sa page), si elle existe --}}
     {{#if editeur}}
       <p><a class="badge" href="/maisons/{{editeur.id}}">{{editeur.nom}}</a></p>
     {{/if}}
 
+    {{!-- Date de sortie, si elle est renseignée --}}
     {{#if game.date}}
       <p class="meta">Sortie : {{formatDate game.date}}</p>
     {{/if}}
 
+    {{!-- Tags du jeu, s'il y en a au moins un --}}
     {{#if tags.length}}
       <div class="tags">
         {{#each tags}}
@@ -25,6 +29,7 @@
       </div>
     {{/if}}
 
+    {{!-- Description, si elle est renseignée --}}
     {{#if game.description}}
       <p class="description">{{game.description}}</p>
     {{/if}}

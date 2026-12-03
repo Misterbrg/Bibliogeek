@@ -1,9 +1,11 @@
 <h1 class="titre-page">Connexion</h1>
 
+{{!-- Message d'erreur envoyé par la route si pseudo ou mot de passe incorrect --}}
 {{#if erreur}}
   <p class="vide">{{erreur}}</p>
 {{/if}}
 
+{{!-- Le formulaire envoie les données à la route POST /connexion --}}
 <form class="form-auth" method="POST" action="/connexion">
   <input name="pseudo" placeholder="Pseudo" required>
   <input name="mdp" type="password" placeholder="Mot de passe" required>

@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{!-- Si la route envoie une variable "titre", elle s'affiche avant "Bibliogeek" --}}
   <title>{{#if titre}}{{titre}} · {{/if}}Bibliogeek</title>
   <link rel="stylesheet" href="/css/global.css">
 </head>
 <body>
   {{!-- Insère views/partials/header.hbs --}}
   {{> header}}
+
   <main>
-    {{!-- Contenu de la page demandée. Trois accolades : sinon les balises seraient affichées en texte --}}
+    {{!-- Contenu de la page demandée (trois accolades, sinon les balises s'afficheraient en texte) --}}
     {{{body}}}
   </main>
+
   {{!-- Insère views/partials/footer.hbs --}}
   {{> footer}}
 </body>

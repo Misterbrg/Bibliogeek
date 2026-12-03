@@ -1,21 +1,24 @@
 <a class="retour" href="/">← Retour à l'accueil</a>
 
+{{!-- Nom du tag (variable "tag") --}}
 <article class="detail">
   <div class="detail-infos">
     <h1 class="titre-page">{{tag.nom}}</h1>
   </div>
 </article>
 
+{{!-- Jeux qui possèdent ce tag (variable "games") --}}
 <h2 class="sous-titre">Jeux avec le tag {{tag.nom}}</h2>
 <div class="grille">
   {{#each games}}
     <a class="carte" href="/jeux/{{id}}">
       <div class="carte-visuel">
-        <img src="{{image}}" alt="Jaquette de {{nom}}" loading="lazy"
-          onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
+        <img src="{{image}}" alt="Jaquette de {{nom}}"
+             onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
       </div>
       <div class="carte-corps">
         <h3>{{nom}}</h3>
+        {{!-- "../" remonte d'un niveau pour retrouver le tag de la page --}}
         <span class="badge">{{../tag.nom}}</span>
       </div>
     </a>

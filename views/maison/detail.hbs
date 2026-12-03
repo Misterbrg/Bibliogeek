@@ -1,9 +1,10 @@
 <a class="retour" href="/maisons">← Retour aux éditeurs</a>
 
+{{!-- Fiche de la maison (variable "maison" envoyée par routes/maison.js) --}}
 <article class="detail detail-maison">
   <div class="detail-logo">
     <img src="{{maison.photo}}" alt="Logo {{maison.nom}}"
-     onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
+         onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
   </div>
 
   <div class="detail-infos">
@@ -30,16 +31,18 @@
   </div>
 </article>
 
+{{!-- Jeux de cette maison (variable "games") --}}
 <h2 class="sous-titre">Jeux de {{maison.nom}}</h2>
 <div class="grille">
   {{#each games}}
     <a class="carte" href="/jeux/{{id}}">
       <div class="carte-visuel">
-        <img src="{{image}}" alt="Jaquette de {{nom}}" loading="lazy"
-     onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
+        <img src="{{image}}" alt="Jaquette de {{nom}}"
+             onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
       </div>
       <div class="carte-corps">
         <h3>{{nom}}</h3>
+        {{!-- "../" remonte d'un niveau : dans la boucle, "maison" désigne la maison de la page, pas un jeu --}}
         <span class="badge">{{../maison.nom}}</span>
       </div>
     </a>
