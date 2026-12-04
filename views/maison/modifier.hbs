@@ -1,0 +1,23 @@
+<a class="retour" href="/maisons/{{maison.id}}">← Annuler</a>
+
+<h1 class="titre-page">Modifier {{maison.nom}}</h1>
+
+{{!-- Le formulaire envoie les données à la route POST /maisons/:id --}}
+<form class="formulaire" method="POST" action="/maisons/{{maison.id}}">
+  <label>
+    Nom de la maison *
+    <input name="nom" value="{{maison.nom}}" required>
+  </label>
+
+  <label>
+    Logo (chemin)
+    <input name="photo" value="{{maison.photo}}">
+  </label>
+
+  <label>
+    Année de création *
+    <input name="dateCreation" value="{{maison.dateCreation}}" required>
+  </label>
+
+  <button class="btn" type="submit">Enregistrer</button>
+</form>

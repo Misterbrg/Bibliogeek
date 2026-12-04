@@ -1,32 +1,73 @@
 <a class="retour" href="/jeux">← Retour aux jeux</a>
 
 <article class="detail">
+  {{!-- Jaquette du jeu --}}
   <div class="detail-visuel">
     <img src="{{game.image}}" alt="Jaquette de {{game.nom}}"
-     onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
+         onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
   </div>
 
   <div class="detail-infos">
+    {{#if game.misEnAvant}}
+      <span class="etiquette">★ À la une</span>
+    {{/if}}
+
     <h1 class="titre-page">{{game.nom}}</h1>
 
+    {{!-- Maison d'édition (lien vers sa page), si elle existe --}}
     {{#if editeur}}
       <p><a class="badge" href="/maisons/{{editeur.id}}">{{editeur.nom}}</a></p>
     {{/if}}
 
+    {{!-- Date de sortie, si elle est renseignée --}}
     {{#if game.date}}
       <p class="meta">Sortie : {{formatDate game.date}}</p>
     {{/if}}
 
+    {{!-- Tags du jeu : chaque tag mène à sa page (relation N-N) --}}
     {{#if tags.length}}
       <div class="tags">
         {{#each tags}}
-          <span class="badge">{{nom}}</span>
+          <a class="badge" href="/tags/{{id}}">{{nom}}</a>
         {{/each}}
       </div>
     {{/if}}
 
+    {{!-- Description, si elle est renseignée --}}
     {{#if game.description}}
       <p class="description">{{game.description}}</p>
     {{/if}}
+
+    {{!-- Actions : modifier, mettre en avant, supprimer --}}
+    <div class="actions">
+      <a class="btn" href="/jeux/{{game.id}}/modifier">Modifier</a>
+
+      <form method="POST" action="/jeux/{{game.id}}/mise-en-avant">
+        <button class="btn btn-secondaire" type="submit">
+          {{#if game.misEnAvant}}Retirer de la une{{else}}Mettre à la une{{/if}}
+        </button>
+      </form>
+
+      <form method="POST" action="/jeux/{{game.id}}/supprimer"
+            onsubmit="return confirm('Supprimer ce jeu ? Ses avis seront aussi supprimés.');">
+        <button class="btn btn-danger" type="submit">Supprimer</button>
+      </form>
+    </div>
   </div>
 </article>
+
+{{!-- Avis sur ce jeu (relation 1-N : un jeu a plusieurs avis) --}}
+<h2 class="sous-titre">Avis des joueurs</h2>
+<ul class="liste-avis">
+  {{#each avis}}
+    <li class="avis">
+      <div class="avis-entete">
+        <a href="/utilisateurs/{{userId}}">{{pseudo}}</a>
+        <span class="note">★ {{note}} / 5</span>
+      </div>
+      {{#if commentaire}}<p>{{commentaire}}</p>{{/if}}
+    </li>
+  {{else}}
+    <p class="vide">Aucun avis pour ce jeu.</p>
+  {{/each}}
+</ul>

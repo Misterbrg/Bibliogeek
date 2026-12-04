@@ -1,0 +1,15 @@
+<h1 class="titre-page">Membres</h1>
+
+<p class="meta">Classés par ordre alphabétique de pseudo.</p>
+
+<div class="grille grille-logos">
+  {{#each membres}}
+    <a class="carte carte-membre" href="/utilisateurs/{{id}}">
+      <img src="{{image}}" alt="Photo de {{pseudo}}"
+           onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
+      <h3>{{pseudo}}</h3>
+    </a>
+  {{else}}
+    <p class="vide">Aucun membre pour le moment.</p>
+  {{/each}}
+</div>

@@ -1,20 +1,14 @@
-<h1 class="titre-page">Nos jeux</h1>
+<div class="entete-page">
+  <h1 class="titre-page">Nos jeux</h1>
+  <a class="btn" href="/jeux/nouveau">+ Ajouter un jeu</a>
+</div>
 
+<p class="meta">Classés par ordre alphabétique.</p>
+
+{{!-- Une carte par jeu (variable "games" envoyée par routes/jeux.js) --}}
 <div class="grille">
   {{#each games}}
-    <a class="carte" href="/jeux/{{id}}">
-      <div class="carte-visuel">
-        <img src="{{image}}" alt="Jaquette de {{nom}}" loading="lazy"
-     onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
-      </div>
-      <div class="carte-corps">
-        <h3>{{nom}}</h3>
-        <span class="badge">{{maison}}</span>
-        {{#if note}}
-          <p class="note">★ {{formatNote note}} / 5</p>
-        {{/if}}
-      </div>
-    </a>
+    {{> carteJeu}}
   {{else}}
     <p class="vide">Aucun jeu pour le moment.</p>
   {{/each}}

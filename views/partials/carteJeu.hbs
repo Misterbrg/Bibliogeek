@@ -1,0 +1,27 @@
+{{!-- Carte d'un jeu, réutilisée dans toutes les listes de jeux : {{> carteJeu}}
+      Le jeu ET sa maison sont cliquables. Un lien ne peut pas contenir un autre lien,
+      donc il y a deux liens séparés. --}}
+<div class="carte">
+  <a class="carte-lien" href="/jeux/{{id}}">
+    <div class="carte-visuel">
+      <img src="{{image}}" alt="Jaquette de {{nom}}"
+           onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
+    </div>
+  </a>
+  <div class="carte-corps">
+    <h3><a href="/jeux/{{id}}">{{nom}}</a></h3>
+
+    {{#if maisonId}}
+      <a class="badge" href="/maisons/{{maisonId}}">{{maison}}</a>
+    {{/if}}
+
+    {{#if date}}
+      <p class="meta">{{formatDate date}}</p>
+    {{/if}}
+
+    {{!-- La note moyenne s'affiche seulement si le jeu a au moins un avis --}}
+    {{#if note}}
+      <p class="note">★ {{formatNote note}} / 5</p>
+    {{/if}}
+  </div>
+</div>

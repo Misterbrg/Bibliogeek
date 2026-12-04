@@ -1,0 +1,16 @@
+<h1 class="titre-page">Inscription</h1>
+
+{{!-- Message d'erreur envoyé par la route (par exemple si le pseudo existe déjà) --}}
+{{#if erreur}}
+  <p class="vide">{{erreur}}</p>
+{{/if}}
+
+{{!-- Le formulaire envoie les données à la route POST /inscription --}}
+<form class="form-auth" method="POST" action="/inscription">
+  <input name="nom" placeholder="Nom" required>
+  <input name="prenom" placeholder="Prénom" required>
+  <input name="pseudo" placeholder="Pseudo" required>
+  <input name="mail" type="email" placeholder="Mail" required>
+  <input name="mdp" type="password" placeholder="Mot de passe" required>
+  <button class="btn" type="submit">Créer mon compte</button>
+</form>

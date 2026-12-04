@@ -1,5 +1,8 @@
 const { sqliteTable, integer, text, primaryKey } = require("drizzle-orm/sqlite-core");
 
+// ---------- Entités métier ----------
+
+// Maison d'édition (entité B)
 const maison = sqliteTable("maison_d_edition", {
     id: integer("ID_Maison").primaryKey({ autoIncrement: true }),
     nom: text("Name_Maison", { length: 100 }).notNull(),
@@ -7,6 +10,7 @@ const maison = sqliteTable("maison_d_edition", {
     dateCreation: text("Date_Creation_Maison").notNull(),
 });
 
+// Jeu vidéo (entité A) : un jeu appartient à une maison (relation 1-N)
 const jeu = sqliteTable("jeu", {
     id: integer("ID_Game").primaryKey({ autoIncrement: true }),
     nom: text("Name_Game").notNull(),
@@ -14,6 +18,8 @@ const jeu = sqliteTable("jeu", {
     date: text("Date_Parution_Game"),
     description: text("Description_Game"),
     maisonId: integer("ID_Maison").references(() => maison.id),
+    // mode "boolean" : Drizzle convertit pour nous 0/1 en false/true
+    misEnAvant: integer("Mis_En_Avant", { mode: "boolean" }).notNull().default(false), // true = affiché "À la une" sur l'accueil
 });
 
 const utilisateur = sqliteTable("utilisateur", {
@@ -31,6 +37,19 @@ const tag = sqliteTable("tag", {
     nom: text("Name_Tag").notNull(),
 });
 
+// Avis : un avis concerne UN jeu et est écrit par UN utilisateur
+// => deux relations 1-N (un jeu a plusieurs avis, un utilisateur écrit plusieurs avis)
+const avis = sqliteTable("avis", {
+    id: integer("ID_Avis").primaryKey({ autoIncrement: true }),
+    note: integer("Notation").notNull(), // de 0 à 5
+    commentaire: text("Commentaire"),
+    jeuId: integer("ID_Game").notNull().references(() => jeu.id),
+    userId: integer("ID_Users").notNull().references(() => utilisateur.id),
+});
+
+// ---------- Tables de liaison (relations N-N) ----------
+
+// Un jeu a plusieurs tags, un tag concerne plusieurs jeux
 const jeuTag = sqliteTable(
     "jeu_tag",
     {
@@ -38,17 +57,6 @@ const jeuTag = sqliteTable(
         tagId: integer("ID_Tag").references(() => tag.id, { onDelete: "cascade" }),
     },
     (t) => [primaryKey({ columns: [t.jeuId, t.tagId] })],
-);
-
-const noteJeu = sqliteTable(
-    "note_jeu",
-    {
-        userId: integer("ID_Users").references(() => utilisateur.id),
-        jeuId: integer("ID_Game").references(() => jeu.id, { onDelete: "cascade" }),
-        notation: integer("Notation"),
-        commentaire: text("Commentaire"),
-    },
-    (t) => [primaryKey({ columns: [t.userId, t.jeuId] })],
 );
 
 const likeTag = sqliteTable(
@@ -70,4 +78,4 @@ const suitMaison = sqliteTable(
     (t) => [primaryKey({ columns: [t.userId, t.maisonId] })],
 );
 
-module.exports = { maison, jeu, utilisateur, tag, jeuTag, noteJeu, likeTag, suitMaison };
+module.exports = { maison, jeu, utilisateur, tag, avis, jeuTag, likeTag, suitMaison };

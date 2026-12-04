@@ -224,3 +224,139 @@ a.carte { display: block; color: inherit; text-decoration: none; }
   .detail { grid-template-columns: 1fr; gap: 1.5rem; }
   .detail-visuel { max-width: 260px; }
 }
+
+.nav-profil {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    transform: scale(1.4);
+}
+
+.profil-infos p {
+    margin: 8px 0 8px;
+}
+
+.form-auth {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 360px;
+}
+
+.form-auth input {
+    padding: 10px;
+    border-radius: 6px;
+}
+
+/* ===================== Ajouts : CRUD, avis, cartes cliquables ===================== */
+
+/* Liens dans les cartes : le jeu et sa maison sont deux liens séparés */
+.carte a { color: inherit; text-decoration: none; }
+.carte-lien { display: block; }
+.carte-corps h3 a:hover { color: var(--accent); }
+a.badge { text-decoration: none; transition: background 0.2s, color 0.2s; }
+a.badge:hover { background: var(--accent); color: #fff; }
+.carte .meta a:hover { color: var(--texte); }
+
+/* Titre de page + bouton "Ajouter" sur la même ligne */
+.entete-page {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.entete-page .titre-page { margin-bottom: 0.5rem; }
+
+/* Sections de l'accueil */
+.section, .tags-section { margin-bottom: 3rem; }
+.section-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.voir-tout { color: var(--texte-doux); text-decoration: none; }
+.voir-tout:hover { color: var(--texte); }
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 1.25rem; }
+.note { color: #ffcf5c; margin: 0.4rem 0 0; }
+
+/* Boutons d'action sur les pages de détail */
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+.actions form { margin: 0; }
+.btn-danger { background: #c0392b; }
+.etiquette {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1a1400;
+  background: #ffcf5c;
+}
+
+/* Statistiques d'une maison */
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.8rem; }
+.stat { background: var(--surface); border-radius: 12px; padding: 0.8rem 1rem; display: flex; flex-direction: column; }
+.stat-label { color: var(--texte-doux); font-size: 0.8rem; }
+.stat-valeur { font-weight: 700; font-size: 1.1rem; }
+
+/* Formulaires de création / modification */
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  max-width: 620px;
+}
+.formulaire label { display: flex; flex-direction: column; gap: 0.35rem; font-weight: 600; }
+.formulaire input:not([type="checkbox"]),
+.formulaire select,
+.formulaire textarea {
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--surface);
+  color: var(--texte);
+  font: inherit;
+  font-weight: 400;
+}
+.formulaire fieldset {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 0.8rem 1rem 1rem;
+}
+.formulaire legend { padding: 0 0.4rem; font-weight: 600; }
+.cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.4rem; }
+.formulaire label.case { flex-direction: row; align-items: center; gap: 0.5rem; font-weight: 400; }
+.formulaire .btn { align-self: flex-start; }
+.message-erreur {
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  background: rgba(192, 57, 43, 0.2);
+  border: 1px solid #c0392b;
+}
+
+/* Avis */
+.liste-avis { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.8rem; max-width: 760px; }
+.avis { background: var(--surface); border-radius: 12px; padding: 0.9rem 1.1rem; }
+.avis p { margin: 0.4rem 0 0; color: var(--texte-doux); }
+.avis-entete { display: flex; justify-content: space-between; gap: 1rem; }
+.avis-entete a { color: var(--texte); font-weight: 600; }
+.avis-entete .note { margin: 0; }
+
+/* Membres */
+.carte-membre { padding: 1.5rem 1rem; text-align: center; }
+.carte-membre img, .profil-public .avatar {
+  width: 90px; height: 90px; border-radius: 50%; object-fit: cover; background: var(--surface-2);
+}
+.carte-membre h3 { margin: 0.8rem 0 0; font-size: 1rem; }
+.detail-simple { margin-bottom: 2rem; }
+.profil-public { display: flex; align-items: center; gap: 1.2rem; }
+.profil-public .titre-page { margin: 0; }

@@ -1,0 +1,26 @@
+{{!-- Barre de navigation, affichée en haut de toutes les pages --}}
+<header class="entete">
+  <a class="logo" href="/">📚 Bibliogeek</a>
+
+  <nav>
+    <a href="/">Accueil</a>
+    <a href="/jeux">Jeux</a>
+    <a href="/maisons">Éditeurs</a>
+    <a href="/tags">Tags</a>
+    <a href="/utilisateurs">Membres</a>
+
+    {{!-- "user" existe seulement si quelqu'un est connecté (voir index.js) --}}
+    {{#if user}}
+      {{!-- Connecté : photo + pseudo, qui mènent à la page profil --}}
+      <a class="nav-profil" href="/profil">
+        <img class="nav-avatar" src="{{user.image}}" alt="Profil"
+             onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
+        <span>{{user.pseudo}}</span>
+      </a>
+    {{else}}
+      {{!-- Pas connecté : liens vers connexion et inscription --}}
+      <a href="/connexion">Connexion</a>
+      <a href="/inscription">Inscription</a>
+    {{/if}}
+  </nav>
+</header>

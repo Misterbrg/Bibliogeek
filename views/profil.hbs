@@ -1,0 +1,15 @@
+<h1 class="titre-page">Mon profil</h1>
+
+{{!-- "profil" = l'utilisateur connecté, envoyé par la route GET /profil --}}
+<div class="profil-infos">
+  <p><strong>Nom :</strong> {{profil.nom}}</p>
+  <p><strong>Prénom :</strong> {{profil.prenom}}</p>
+  <p><strong>Pseudo :</strong> {{profil.pseudo}}</p>
+  <p><strong>Adresse mail :</strong> {{profil.mail}}</p>
+  <p><a href="/utilisateurs/{{profil.id}}">Voir ma page publique et mes avis →</a></p>
+</div>
+
+{{!-- Envoie vers la route POST /deconnexion, qui détruit la session --}}
+<form method="POST" action="/deconnexion">
+  <button class="btn" type="submit">Se déconnecter</button>
+</form>

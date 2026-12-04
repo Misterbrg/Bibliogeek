@@ -1,12 +1,14 @@
-<h1 class="titre-page">Les tags</h1>
+<h1 class="titre-page">Tags</h1>
 
-<div class="grille grille-logos">
+{{!-- Une carte par tag (variable "tags" envoyée par routes/tag.js) --}}
+<div class="grille">
   {{#each tags}}
-    <a class="carte carte-logo" href="/tags/{{id}}">
-      <h3>{{nom}}</h3>
-      <p class="meta">{{nbJeux}} jeu(x)</p>
+    <a class="carte" href="/tags/{{id}}">
+      <div class="carte-corps">
+        <h3>{{nom}}</h3>
+      </div>
     </a>
   {{else}}
-    <p class="vide">Aucun tag.</p>
+    <p class="vide">Aucun tag disponible pour le moment.</p>
   {{/each}}
 </div>

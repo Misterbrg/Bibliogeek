@@ -6,6 +6,6 @@ module.exports = defineConfig({
     schema: "./db/schema.js",
     out: "./db/migrations",
      dbCredentials: {
-        url: process.env.DATABASE_URL,
+        url: process.env.DATABASE_URL || "file:./db/database.db",
     },
 });

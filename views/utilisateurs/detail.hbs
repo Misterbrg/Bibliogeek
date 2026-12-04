@@ -1,0 +1,23 @@
+<a class="retour" href="/utilisateurs">← Retour aux membres</a>
+
+<article class="detail-simple profil-public">
+  <img class="avatar" src="{{membre.image}}" alt="Photo de {{membre.pseudo}}"
+       onerror="this.onerror=null;this.src='/Images/placeholder.svg'">
+  <h1 class="titre-page">{{membre.pseudo}}</h1>
+</article>
+
+{{!-- Avis écrits par ce membre (relation 1-N : un utilisateur écrit plusieurs avis) --}}
+<h2 class="sous-titre">Ses avis ({{avis.length}})</h2>
+<ul class="liste-avis">
+  {{#each avis}}
+    <li class="avis">
+      <div class="avis-entete">
+        <a href="/jeux/{{jeuId}}">{{jeuNom}}</a>
+        <span class="note">★ {{note}} / 5</span>
+      </div>
+      {{#if commentaire}}<p>{{commentaire}}</p>{{/if}}
+    </li>
+  {{else}}
+    <p class="vide">Ce membre n'a encore donné aucun avis.</p>
+  {{/each}}
+</ul>
